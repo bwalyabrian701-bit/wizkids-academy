@@ -1,0 +1,4037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>🧙 WizKids Academy</title>
+    <!-- 
+    ═══════════════════════════════════════════════════════════
+    🧙 WizKids Academy - Where Little Minds Become Legends
+    ═══════════════════════════════════════════════════════════
+    © 2026 WizKids Academy. All Rights Reserved.
+    Created by [Your Name] - The WizKids Founder
+    ═══════════════════════════════════════════════════════════
+    -->
+    <style>
+        /* ============================================================
+           COMPLETE STYLING - Everything in One Place
+        ============================================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 12px;
+            position: relative;
+        }
+
+        /* Security Watermark */
+        .wizkids-watermark {
+            position: fixed;
+            bottom: 8px;
+            right: 12px;
+            font-size: 0.5rem;
+            color: rgba(255, 215, 0, 0.08);
+            font-weight: 600;
+            letter-spacing: 2px;
+            z-index: 9998;
+            pointer-events: none;
+            text-transform: uppercase;
+        }
+
+        .wizkids-watermark .copy {
+            display: block;
+            font-size: 0.4rem;
+            color: rgba(255, 215, 0, 0.05);
+        }
+
+        .floating-deco {
+            position: fixed;
+            font-size: 18px;
+            opacity: 0.04;
+            pointer-events: none;
+            animation: floatDeco 8s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        @keyframes floatDeco {
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-25px) rotate(180deg);
+            }
+        }
+
+        /* ============================================================
+           AUTH / LOGIN SCREEN
+        ============================================================ */
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .auth-box {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 215, 0, 0.1);
+            border-radius: 50px;
+            padding: 35px 40px;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+            position: relative;
+        }
+
+        .auth-logo {
+            font-size: 3.5rem;
+            margin-bottom: 2px;
+        }
+
+        .auth-box h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 2px;
+        }
+
+        .auth-box .brand-tagline {
+            color: #a8b5d9;
+            font-size: 0.8rem;
+            font-style: italic;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .auth-box .brand-tagline .highlight {
+            color: #fbbf24;
+            font-style: normal;
+        }
+
+        .auth-box .trial-badge {
+            background: rgba(52, 211, 153, 0.12);
+            border: 1px solid rgba(52, 211, 153, 0.15);
+            color: #34d399;
+            padding: 4px 16px;
+            border-radius: 60px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .auth-box .trial-badge .days {
+            font-size: 0.9rem;
+            font-weight: 800;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+            text-align: left;
+        }
+
+        .form-group label {
+            color: #a8b5d9;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px 16px;
+            border-radius: 30px;
+            border: 2px solid #3a3470;
+            background: rgba(0, 0, 0, 0.3);
+            color: #ffffff;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #fbbf24;
+            box-shadow: 0 0 30px rgba(251, 191, 36, 0.06);
+        }
+
+        .form-group input::placeholder {
+            color: #4a4570;
+        }
+
+        .form-group select option {
+            background: #1a1a4e;
+            color: #fff;
+        }
+
+        .auth-btn {
+            width: 100%;
+            padding: 13px;
+            border-radius: 60px;
+            border: none;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: #0d0b2b;
+            box-shadow: 0 4px 20px rgba(251, 191, 36, 0.2);
+            margin-top: 4px;
+        }
+
+        .auth-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(251, 191, 36, 0.3);
+        }
+
+        .auth-btn:active {
+            transform: scale(0.97);
+        }
+
+        .auth-btn-secondary {
+            background: rgba(255, 255, 255, 0.06);
+            color: #a8b5d9;
+            border: 1px solid #3a3470;
+            box-shadow: none;
+            margin-top: 8px;
+        }
+
+        .auth-btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: none;
+        }
+
+        .auth-divider {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 14px 0;
+            color: #4a4570;
+            font-size: 0.75rem;
+        }
+
+        .auth-divider::before,
+        .auth-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #2a2450;
+        }
+
+        .auth-error {
+            color: #f87171;
+            font-size: 0.8rem;
+            margin-top: 6px;
+            display: none;
+        }
+
+        .auth-success {
+            color: #34d399;
+            font-size: 0.8rem;
+            margin-top: 6px;
+            display: none;
+        }
+
+        .auth-footer {
+            margin-top: 15px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            font-size: 0.55rem;
+            color: #4a4570;
+            letter-spacing: 0.5px;
+        }
+
+        .auth-footer .brand {
+            color: #fbbf24;
+            font-weight: 700;
+        }
+
+        /* ============================================================
+           MAIN GAME CONTAINER
+        ============================================================ */
+        .game-container-wrapper {
+            display: none;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .game-container-wrapper.active {
+            display: block;
+        }
+
+        .game-container {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 215, 0, 0.1);
+            border-radius: 50px;
+            padding: 18px 22px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+            max-height: 98vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .game-container::-webkit-scrollbar {
+            width: 4px;
+        }
+        .game-container::-webkit-scrollbar-thumb {
+            background: rgba(251, 191, 36, 0.3);
+            border-radius: 10px;
+        }
+
+        /* --- Header --- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-left .brand-icon {
+            font-size: 1.6rem;
+        }
+
+        .header-left h1 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b, #fbbf24);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .header-left .brand-sub {
+            font-size: 0.45rem;
+            color: #4a4570;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: block;
+            margin-top: -2px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2px 10px 2px 6px;
+            border-radius: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .user-avatar {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #0d0b2b;
+        }
+
+        .user-name-display {
+            color: #e8edf5;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .user-grade {
+            color: #8b9bb8;
+            font-size: 0.55rem;
+        }
+
+        .logout-btn {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            padding: 2px 8px;
+            border-radius: 60px;
+            cursor: pointer;
+            font-size: 0.55rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .logout-btn:hover {
+            background: rgba(239, 68, 68, 0.2);
+        }
+
+        .level-badge {
+            background: rgba(251, 191, 36, 0.12);
+            border: 2px solid rgba(251, 191, 36, 0.2);
+            padding: 2px 10px;
+            border-radius: 60px;
+            color: #fbbf24;
+            font-weight: 700;
+            font-size: 0.65rem;
+        }
+
+        .level-badge span {
+            font-size: 0.9rem;
+        }
+        .level-badge .sub {
+            display: block;
+            font-size: 0.5rem;
+            color: #a78bfa;
+        }
+
+        .sub-text {
+            color: #a8b5d9;
+            font-size: 0.7rem;
+            margin-bottom: 4px;
+            font-weight: 300;
+        }
+        .sub-text .gold {
+            color: #fbbf24;
+            font-weight: 600;
+        }
+
+        /* --- Trial Banner --- */
+        .trial-banner {
+            background: rgba(52, 211, 153, 0.06);
+            border: 1px solid rgba(52, 211, 153, 0.1);
+            border-radius: 30px;
+            padding: 4px 12px;
+            margin-bottom: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .trial-banner .text {
+            color: #34d399;
+            font-size: 0.65rem;
+            font-weight: 500;
+        }
+
+        .trial-banner .text .days-left {
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        .trial-banner .upgrade-btn {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: #0d0b2b;
+            border: none;
+            padding: 2px 12px;
+            border-radius: 60px;
+            font-size: 0.6rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .trial-banner .upgrade-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* --- Security Badge --- */
+        .security-badge {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 2px 0 4px 0;
+            flex-wrap: wrap;
+        }
+
+        .security-badge span {
+            font-size: 0.45rem;
+            color: #2a2450;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* --- Mastery --- */
+        .mastery-section {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 30px;
+            padding: 4px 10px;
+            margin-bottom: 4px;
+        }
+
+        .mastery-label {
+            color: #8b9bb8;
+            font-size: 0.55rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .mastery-bar {
+            background: #1a1640;
+            border-radius: 60px;
+            height: 4px;
+            margin-top: 2px;
+            overflow: hidden;
+            border: 1px solid #2a2450;
+        }
+
+        .mastery-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #fbbf24, #f59e0b, #34d399, #60a5fa, #a78bfa);
+            border-radius: 60px;
+            transition: width 0.8s ease;
+            width: 0%;
+        }
+
+        /* --- Skill Badges --- */
+        .skill-badges {
+            display: flex;
+            gap: 4px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 2px 0 4px 0;
+        }
+
+        .skill-badge {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 2px 8px;
+            border-radius: 30px;
+            font-size: 0.55rem;
+            color: #8b9bb8;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .skill-badge .num {
+            color: #fbbf24;
+            font-weight: 700;
+        }
+
+        .dashboard-toggle {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: #a8b5d9;
+            padding: 2px 10px;
+            border-radius: 60px;
+            cursor: pointer;
+            font-size: 0.55rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .dashboard-toggle:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        /* --- Dashboard Panel --- */
+        .dashboard-panel {
+            display: none;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 30px;
+            padding: 10px 14px;
+            margin: 4px 0 6px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .dashboard-panel.active {
+            display: block;
+        }
+
+        .dashboard-panel h3 {
+            color: #fbbf24;
+            font-size: 0.8rem;
+            margin-bottom: 6px;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+            gap: 6px;
+        }
+
+        .dashboard-card {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 14px;
+            padding: 6px 8px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .dashboard-card .label {
+            color: #8b9bb8;
+            font-size: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .dashboard-card .value {
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 700;
+            margin-top: 1px;
+        }
+
+        .dashboard-card .value.gold {
+            color: #fbbf24;
+        }
+        .dashboard-card .value.green {
+            color: #34d399;
+        }
+        .dashboard-card .value.pink {
+            color: #f472b6;
+        }
+        .dashboard-card .value.blue {
+            color: #60a5fa;
+        }
+        .dashboard-card .value.purple {
+            color: #a78bfa;
+        }
+
+        .dashboard-card .sub-value {
+            color: #4a4570;
+            font-size: 0.5rem;
+            margin-top: 1px;
+        }
+
+        /* ============================================================
+           WORD/SENTENCE DISPLAY
+        ============================================================ */
+        .word-display {
+            background: radial-gradient(circle at center, #1a1a4e, #0d0b2b);
+            border-radius: 35px;
+            padding: 14px 12px;
+            margin: 4px 0 6px 0;
+            border: 2px solid #3a3470;
+            min-height: 140px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .word-display.correct {
+            border-color: #34d399;
+            box-shadow: 0 0 40px rgba(52, 211, 153, 0.15);
+            animation: correctPulse 0.5s ease;
+        }
+
+        @keyframes correctPulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.01);
+            }
+        }
+
+        .word-display.wrong {
+            border-color: #ef4444;
+            box-shadow: 0 0 40px rgba(239, 68, 68, 0.15);
+            animation: shake 0.4s ease;
+        }
+
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            25% {
+                transform: translateX(-6px);
+            }
+            75% {
+                transform: translateX(6px);
+            }
+        }
+
+        .word-display.identify-mode {
+            border-color: #60a5fa;
+            box-shadow: 0 0 40px rgba(96, 165, 250, 0.1);
+            background: radial-gradient(circle at center, #1a1a5e, #0d0b3b);
+        }
+
+        .word-display.sentence-mode {
+            border-color: #a78bfa;
+            box-shadow: 0 0 40px rgba(167, 139, 250, 0.1);
+        }
+
+        .word-emoji {
+            font-size: 50px;
+            line-height: 1.1;
+            margin-bottom: 2px;
+        }
+
+        .word-emoji.large {
+            font-size: 75px;
+            filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.1));
+            animation: gentleFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes gentleFloat {
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+
+        .word-text {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 3px;
+            text-shadow: 0 0 30px rgba(251, 191, 36, 0.08);
+            transition: all 0.4s ease;
+            min-height: 38px;
+        }
+
+        .word-text.hidden {
+            filter: blur(20px);
+            color: #4a4570;
+        }
+
+        .word-text.revealed {
+            filter: blur(0);
+            color: #34d399;
+            animation: revealPop 0.5s ease;
+        }
+
+        @keyframes revealPop {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .word-text.sentence {
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            line-height: 1.3;
+            color: #c4b5fd;
+        }
+
+        .word-text.identify {
+            font-size: 1.6rem;
+            color: #60a5fa;
+        }
+
+        .word-hint {
+            color: #8b9bb8;
+            font-size: 0.65rem;
+            margin-top: 2px;
+            font-style: italic;
+            min-height: 18px;
+        }
+
+        /* --- Guided Instructions (Sentence Mode) --- */
+        .guided-instructions {
+            background: rgba(251, 191, 36, 0.05);
+            border: 1px solid rgba(251, 191, 36, 0.08);
+            border-radius: 20px;
+            padding: 8px 12px;
+            margin: 4px 0;
+            text-align: left;
+            display: none;
+        }
+
+        .guided-instructions .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            color: #c8d4e8;
+            font-size: 0.7rem;
+            padding: 2px 0;
+        }
+
+        .guided-instructions .step .num {
+            background: rgba(251, 191, 36, 0.15);
+            color: #fbbf24;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.6rem;
+            flex-shrink: 0;
+        }
+
+        .guided-instructions .step .highlight {
+            color: #fbbf24;
+            font-weight: 600;
+        }
+
+        /* --- Choices (Identify Mode) --- */
+        .choices-area {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 5px;
+            margin: 4px 0 6px 0;
+            width: 100%;
+            max-width: 480px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .choice-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 2px solid #2a2450;
+            color: #c8d4e8;
+            padding: 8px 12px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .choice-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.03);
+            border-color: #4a3470;
+        }
+
+        .choice-btn.correct {
+            border-color: #34d399;
+            background: rgba(52, 211, 153, 0.2);
+            color: #34d399;
+            box-shadow: 0 0 30px rgba(52, 211, 153, 0.2);
+        }
+
+        .choice-btn.wrong {
+            border-color: #ef4444;
+            background: rgba(239, 68, 68, 0.2);
+            color: #f87171;
+            box-shadow: 0 0 30px rgba(239, 68, 68, 0.2);
+        }
+
+        .choice-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        /* --- Scrambled Words (Sentence Mode) --- */
+        .scrambled-area {
+            display: none;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 5px;
+            margin: 4px 0 6px 0;
+            padding: 6px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 25px;
+            min-height: 36px;
+            border: 1px dashed rgba(167, 139, 250, 0.15);
+        }
+
+        .scrambled-area.active {
+            display: flex;
+        }
+
+        .scramble-word {
+            background: rgba(167, 139, 250, 0.12);
+            border: 2px solid rgba(167, 139, 250, 0.2);
+            color: #c4b5fd;
+            padding: 5px 12px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .scramble-word:hover {
+            background: rgba(167, 139, 250, 0.25);
+            transform: scale(1.05);
+        }
+
+        .scramble-word.used {
+            opacity: 0.25;
+            cursor: not-allowed;
+            transform: scale(0.9);
+        }
+
+        .scramble-word.correct {
+            border-color: #34d399;
+            background: rgba(52, 211, 153, 0.2);
+            color: #34d399;
+        }
+
+        .scramble-word.wrong {
+            border-color: #ef4444;
+            background: rgba(239, 68, 68, 0.2);
+            color: #f87171;
+            animation: shake 0.4s ease;
+        }
+
+        /* --- Sentence Build Area --- */
+        .sentence-build {
+            display: none;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 3px;
+            margin: 4px 0;
+            padding: 6px;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 25px;
+            min-height: 34px;
+            border: 2px dashed rgba(251, 191, 36, 0.1);
+        }
+
+        .sentence-build.active {
+            display: flex;
+        }
+
+        .sentence-build .word-slot {
+            background: rgba(255, 255, 255, 0.04);
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            padding: 3px 10px;
+            border-radius: 18px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            min-width: 30px;
+            min-height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .sentence-build .word-slot.filled {
+            background: rgba(52, 211, 153, 0.08);
+            border-color: rgba(52, 211, 153, 0.2);
+            color: #34d399;
+        }
+
+        .sentence-build .word-slot.correct-slot {
+            border-color: #34d399;
+            background: rgba(52, 211, 153, 0.15);
+            color: #34d399;
+        }
+
+        .sentence-build .word-slot.wrong-slot {
+            border-color: #ef4444;
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            animation: shake 0.4s ease;
+        }
+
+        /* --- Correction Area --- */
+        .correction-area {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 20px;
+            padding: 8px 12px;
+            margin: 4px 0;
+            min-height: 40px;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .correction-area.active {
+            display: flex;
+        }
+
+        .correction-area .feedback-text {
+            color: #c8d4e8;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        .correction-area .feedback-text.success {
+            color: #34d399;
+        }
+
+        .correction-area .feedback-text.error {
+            color: #f87171;
+        }
+
+        .correction-area .feedback-text.info {
+            color: #60a5fa;
+        }
+
+        .correction-area .feedback-text.celebration {
+            color: #fbbf24;
+            font-size: 1rem;
+        }
+
+        .correction-area .correction-detail {
+            color: #fbbf24;
+            font-size: 0.75rem;
+            margin-top: 3px;
+            font-style: italic;
+        }
+
+        .correction-area .correction-detail .wrong-word {
+            color: #f87171;
+            text-decoration: line-through;
+        }
+
+        .correction-area .correction-detail .right-word {
+            color: #34d399;
+            font-weight: 700;
+        }
+
+        /* --- Mode Toggle --- */
+        .mode-toggle {
+            display: flex;
+            gap: 3px;
+            justify-content: center;
+            margin: 2px 0 4px 0;
+            flex-wrap: wrap;
+        }
+
+        .mode-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 2px solid #2a2450;
+            color: #8b9bb8;
+            padding: 3px 8px;
+            border-radius: 60px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.55rem;
+            transition: all 0.3s ease;
+        }
+
+        .mode-btn:hover {
+            background: rgba(255, 255, 255, 0.06);
+        }
+        .mode-btn.active {
+            border-color: #fbbf24;
+            color: #fbbf24;
+            background: rgba(251, 191, 36, 0.08);
+        }
+        .mode-btn .icon {
+            font-size: 0.8rem;
+            display: block;
+        }
+
+        /* --- Speaker --- */
+        .speaker-btn {
+            background: rgba(251, 191, 36, 0.1);
+            border: 2px solid rgba(251, 191, 36, 0.15);
+            color: #fbbf24;
+            font-size: 1rem;
+            padding: 3px 12px;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin: 2px 0 4px 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .speaker-btn:hover {
+            background: rgba(251, 191, 36, 0.2);
+            transform: scale(1.04);
+        }
+
+        .speaker-btn span {
+            font-size: 0.6rem;
+            font-weight: 600;
+        }
+
+        /* --- Input --- */
+        .input-area {
+            display: flex;
+            gap: 4px;
+            margin: 4px 0 4px 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .word-input {
+            flex: 1;
+            min-width: 100px;
+            padding: 6px 14px;
+            border-radius: 60px;
+            border: 2px solid #3a3470;
+            background: rgba(0, 0, 0, 0.3);
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-align: center;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .word-input:focus {
+            border-color: #fbbf24;
+            box-shadow: 0 0 30px rgba(251, 191, 36, 0.06);
+        }
+
+        .word-input.correct {
+            border-color: #34d399;
+            background: rgba(52, 211, 153, 0.06);
+        }
+
+        .word-input.wrong {
+            border-color: #ef4444;
+            background: rgba(239, 68, 68, 0.06);
+            animation: shake 0.3s ease;
+        }
+
+        .word-input::placeholder {
+            color: #4a4570;
+            font-weight: 300;
+        }
+
+        /* --- Buttons --- */
+        .btn {
+            padding: 6px 14px;
+            border-radius: 60px;
+            border: none;
+            font-size: 0.7rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            min-width: 50px;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: #0d0b2b;
+            box-shadow: 0 2px 0 #b45309;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 0 #b45309;
+        }
+
+        .btn-secondary {
+            background: #2a2450;
+            color: #e8edf5;
+            border: 1px solid #3a3470;
+            box-shadow: 0 2px 0 #0d0b2b;
+        }
+        .btn-secondary:hover {
+            background: #3a3470;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: #065f46;
+            color: #fff;
+            border: 1px solid #047857;
+            box-shadow: 0 2px 0 #022c22;
+        }
+        .btn-success:hover {
+            background: #047857;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: #7f1d1d;
+            color: #fff;
+            border: 1px solid #991b1b;
+            box-shadow: 0 2px 0 #450a0a;
+        }
+        .btn-danger:hover {
+            background: #991b1b;
+            transform: translateY(-2px);
+        }
+
+        .btn-purple {
+            background: #5b21b6;
+            color: #fff;
+            border: 1px solid #7c3aed;
+            box-shadow: 0 2px 0 #2e1065;
+        }
+        .btn-purple:hover {
+            background: #7c3aed;
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        /* --- Feedback --- */
+        .feedback {
+            min-height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 2px 0;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border-radius: 30px;
+            padding: 3px 10px;
+            transition: all 0.3s ease;
+        }
+
+        .feedback.success {
+            color: #34d399;
+            background: rgba(52, 211, 153, 0.06);
+        }
+        .feedback.error {
+            color: #f87171;
+            background: rgba(239, 68, 68, 0.06);
+        }
+        .feedback.info {
+            color: #60a5fa;
+            background: rgba(96, 165, 250, 0.06);
+        }
+        .feedback.celebration {
+            color: #fbbf24;
+            background: rgba(251, 191, 36, 0.1);
+            font-size: 0.9rem;
+            animation: celebrationPulse 0.8s ease;
+        }
+
+        @keyframes celebrationPulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.02);
+            }
+        }
+
+        /* --- Stats --- */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2px;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 4px 6px;
+            border-radius: 30px;
+            margin: 3px 0 4px 0;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .stat-item {
+            color: #8b9bb8;
+            font-size: 0.45rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-item strong {
+            color: #ffffff;
+            font-size: 0.85rem;
+            display: block;
+            margin-top: 1px;
+            font-weight: 700;
+        }
+
+        .stat-item .gold {
+            color: #fbbf24;
+        }
+        .stat-item .green {
+            color: #34d399;
+        }
+        .stat-item .pink {
+            color: #f472b6;
+        }
+        .stat-item .blue {
+            color: #60a5fa;
+        }
+        .stat-item .purple {
+            color: #a78bfa;
+        }
+
+        /* --- Level Progress --- */
+        .level-progress {
+            background: #1a1640;
+            border-radius: 60px;
+            height: 3px;
+            margin: 2px 0 4px 0;
+            overflow: hidden;
+            border: 1px solid #2a2450;
+        }
+
+        .level-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #fbbf24, #f59e0b, #a78bfa);
+            border-radius: 60px;
+            transition: width 0.6s ease;
+            width: 0%;
+        }
+
+        .level-text {
+            color: #8b9bb8;
+            font-size: 0.55rem;
+        }
+
+        /* --- Button Group --- */
+        .btn-group {
+            display: flex;
+            gap: 3px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 4px;
+        }
+
+        .btn-group .btn {
+            flex: 1;
+            min-width: 45px;
+            font-size: 0.6rem;
+            padding: 4px 6px;
+        }
+
+        /* --- Footer --- */
+        .game-footer {
+            margin-top: 8px;
+            padding-top: 6px;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+            font-size: 0.4rem;
+            color: #1a1640;
+            letter-spacing: 1px;
+        }
+
+        .game-footer .brand {
+            color: #2a2450;
+            font-weight: 700;
+        }
+
+        /* ============================================================
+           CERTIFICATE
+        ============================================================ */
+        .certificate-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.88);
+            backdrop-filter: blur(12px);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .certificate-overlay.show {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .certificate-wrapper {
+            max-width: 700px;
+            width: 100%;
+            animation: certificatePop 0.7s ease;
+        }
+
+        @keyframes certificatePop {
+            0% {
+                transform: scale(0.4) rotate(-5deg);
+                opacity: 0;
+            }
+            70% {
+                transform: scale(1.03) rotate(1deg);
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        .certificate {
+            background: linear-gradient(145deg, #fef9e7, #fdebd0, #fef9e7);
+            border: 10px double #b45309;
+            border-radius: 30px;
+            padding: 30px 35px;
+            text-align: center;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6);
+            position: relative;
+        }
+
+        .certificate .top-ornament {
+            font-size: 18px;
+            letter-spacing: 12px;
+            color: rgba(180, 83, 9, 0.15);
+            margin-bottom: 3px;
+        }
+
+        .certificate .badge {
+            font-size: 55px;
+            margin-bottom: 2px;
+            display: block;
+        }
+
+        .certificate .gold-seal {
+            font-size: 40px;
+            margin: 4px 0;
+            display: block;
+        }
+
+        .certificate h2 {
+            color: #78350f;
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .certificate .sub-title {
+            color: #92400e;
+            font-size: 0.85rem;
+            margin: 3px 0;
+            font-style: italic;
+        }
+
+        .certificate .divider {
+            width: 60%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #b45309, transparent);
+            margin: 6px auto;
+        }
+
+        .certificate .name {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #b45309;
+            border-bottom: 4px dashed #b45309;
+            display: inline-block;
+            padding: 0 25px 4px 25px;
+            margin: 3px 0 6px 0;
+            letter-spacing: 3px;
+        }
+
+        .certificate .achievement {
+            color: #78350f;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin: 3px 0;
+        }
+
+        .certificate .achievement span {
+            color: #b45309;
+            font-weight: 800;
+        }
+
+        .certificate .stats-cert {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 8px 0 4px 0;
+            color: #78350f;
+            flex-wrap: wrap;
+        }
+
+        .certificate .stats-cert .stat-box {
+            background: rgba(180, 83, 9, 0.06);
+            padding: 4px 12px;
+            border-radius: 20px;
+            border: 1px solid rgba(180, 83, 9, 0.1);
+        }
+
+        .certificate .stats-cert div {
+            font-weight: 600;
+            font-size: 0.7rem;
+        }
+
+        .certificate .stats-cert span {
+            font-size: 1.4rem;
+            display: block;
+            color: #b45309;
+            font-weight: 800;
+        }
+
+        .certificate .quote {
+            color: #92400e;
+            font-size: 0.75rem;
+            font-style: italic;
+            margin: 4px 0;
+            padding: 6px 14px;
+            background: rgba(180, 83, 9, 0.04);
+            border-radius: 40px;
+            border-left: 4px solid #b45309;
+            border-right: 4px solid #b45309;
+        }
+
+        .certificate .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(180, 83, 9, 0.15);
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .certificate .footer .date {
+            color: #78350f;
+            font-size: 0.65rem;
+        }
+
+        .certificate .footer .signature {
+            color: #78350f;
+            font-size: 0.65rem;
+            font-style: italic;
+        }
+
+        .certificate .footer .signature .sig-line {
+            display: block;
+            width: 70px;
+            height: 2px;
+            background: #b45309;
+            margin: 2px auto;
+        }
+
+        .certificate .brand-watermark {
+            margin-top: 4px;
+            font-size: 0.4rem;
+            color: rgba(180, 83, 9, 0.08);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .cert-actions {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .cert-close-btn {
+            background: linear-gradient(135deg, #b45309, #78350f);
+            color: #fff;
+            border: none;
+            padding: 8px 28px;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(180, 83, 9, 0.3);
+        }
+
+        .cert-close-btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 8px 25px rgba(180, 83, 9, 0.4);
+        }
+
+        .print-btn {
+            background: linear-gradient(135deg, #1e40af, #1e3a8a);
+            color: #fff;
+            border: none;
+            padding: 8px 22px;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(30, 64, 175, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .print-btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 8px 25px rgba(30, 64, 175, 0.4);
+        }
+
+        /* ============================================================
+           RESPONSIVE
+        ============================================================ */
+        @media (max-width: 600px) {
+            .auth-box {
+                padding: 25px 18px;
+            }
+            .auth-box h1 {
+                font-size: 1.6rem;
+            }
+            .game-container {
+                padding: 12px 10px;
+                border-radius: 35px;
+            }
+            .header-left h1 {
+                font-size: 1.1rem;
+            }
+            .header-left .brand-sub {
+                font-size: 0.4rem;
+            }
+            .user-name-display {
+                font-size: 0.65rem;
+            }
+            .user-grade {
+                font-size: 0.5rem;
+            }
+            .word-text {
+                font-size: 1.8rem;
+            }
+            .word-text.sentence {
+                font-size: 1.2rem;
+            }
+            .word-emoji {
+                font-size: 40px;
+            }
+            .word-emoji.large {
+                font-size: 60px;
+            }
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2px;
+                padding: 4px 5px;
+            }
+            .stat-item strong {
+                font-size: 0.75rem;
+            }
+            .btn {
+                font-size: 0.6rem;
+                padding: 4px 8px;
+                min-width: 40px;
+            }
+            .word-input {
+                font-size: 0.75rem;
+                padding: 4px 10px;
+                min-width: 70px;
+            }
+            .certificate {
+                padding: 18px 12px;
+            }
+            .certificate .name {
+                font-size: 1.4rem;
+                padding: 0 12px 3px 12px;
+            }
+            .certificate h2 {
+                font-size: 1.2rem;
+            }
+            .level-badge {
+                font-size: 0.55rem;
+                padding: 2px 8px;
+            }
+            .mode-btn {
+                font-size: 0.5rem;
+                padding: 2px 6px;
+            }
+            .mode-btn .icon {
+                font-size: 0.7rem;
+            }
+            .btn-group .btn {
+                min-width: 35px;
+                font-size: 0.5rem;
+                padding: 3px 5px;
+            }
+            .choice-btn {
+                font-size: 0.75rem;
+                padding: 6px 10px;
+            }
+            .choices-area {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 4px;
+            }
+            .skill-badge {
+                font-size: 0.5rem;
+                padding: 2px 6px;
+            }
+            .dashboard-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .trial-banner .text {
+                font-size: 0.55rem;
+            }
+            .trial-banner .upgrade-btn {
+                font-size: 0.5rem;
+                padding: 2px 8px;
+            }
+            .form-group input,
+            .form-group select {
+                padding: 8px 12px;
+                font-size: 0.8rem;
+            }
+            .user-info .user-grade {
+                display: none;
+            }
+            .wizkids-watermark {
+                font-size: 0.35rem;
+                bottom: 4px;
+                right: 6px;
+            }
+            .auth-footer {
+                font-size: 0.5rem;
+            }
+            .scramble-word {
+                font-size: 0.75rem;
+                padding: 4px 10px;
+            }
+            .sentence-build .word-slot {
+                font-size: 0.75rem;
+                padding: 3px 8px;
+                min-height: 26px;
+            }
+            .guided-instructions .step {
+                font-size: 0.6rem;
+            }
+            .guided-instructions .step .num {
+                width: 18px;
+                height: 18px;
+                font-size: 0.5rem;
+            }
+            .correction-area .feedback-text {
+                font-size: 0.75rem;
+            }
+            .correction-area .correction-detail {
+                font-size: 0.65rem;
+            }
+            .certificate .stats-cert span {
+                font-size: 1.2rem;
+            }
+            .certificate .stats-cert .stat-box {
+                padding: 3px 8px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .game-container {
+                padding: 8px 6px;
+            }
+            .header-left h1 {
+                font-size: 0.95rem;
+            }
+            .word-text {
+                font-size: 1.4rem;
+            }
+            .word-text.sentence {
+                font-size: 1rem;
+            }
+            .stats {
+                grid-template-columns: 1fr 1fr;
+            }
+            .btn-group .btn {
+                min-width: 28px;
+                font-size: 0.45rem;
+                padding: 2px 4px;
+            }
+            .certificate .name {
+                font-size: 1.2rem;
+            }
+            .auth-box {
+                padding: 15px 12px;
+            }
+            .auth-box h1 {
+                font-size: 1.3rem;
+            }
+            .auth-logo {
+                font-size: 2.5rem;
+            }
+            .word-emoji.large {
+                font-size: 50px;
+            }
+            .scramble-word {
+                font-size: 0.65rem;
+                padding: 3px 8px;
+            }
+            .sentence-build .word-slot {
+                font-size: 0.65rem;
+                padding: 2px 6px;
+                min-height: 22px;
+            }
+            .choices-area {
+                grid-template-columns: 1fr 1fr;
+                gap: 3px;
+            }
+            .choice-btn {
+                font-size: 0.65rem;
+                padding: 4px 8px;
+            }
+            .certificate .stats-cert {
+                gap: 4px;
+            }
+            .certificate .stats-cert .stat-box {
+                padding: 2px 6px;
+            }
+            .certificate .stats-cert span {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== SECURITY WATERMARK ===== -->
+    <div class="wizkids-watermark">
+        🧙 WizKids Academy
+        <span class="copy">© 2026 All Rights Reserved</span>
+    </div>
+
+    <!-- ===== DECORATIONS ===== -->
+    <div class="floating-deco" style="top:5%; left:2%; animation-delay:0s;">✦</div>
+    <div class="floating-deco" style="top:10%; right:3%; animation-delay:2s;">✧</div>
+    <div class="floating-deco" style="bottom:12%; left:3%; animation-delay:4s;">✦</div>
+    <div class="floating-deco" style="bottom:6%; right:2%; animation-delay:1s;">✧</div>
+    <div class="floating-deco" style="top:40%; left:1%; animation-delay:3s;">✦</div>
+    <div class="floating-deco" style="top:30%; right:1%; animation-delay:5s;">✧</div>
+
+    <!-- ============================================================
+    AUTH / LOGIN SCREEN
+    ============================================================ -->
+    <div class="auth-container" id="authContainer">
+        <div class="auth-box">
+            <div class="auth-logo">🧙</div>
+            <h1>WizKids Academy</h1>
+            <div class="brand-tagline">✨ Where <span class="highlight">Little Minds</span> Become Legends</div>
+
+            <div class="trial-badge">
+                🎁 <span class="days">30-Day</span> Free Trial · No Credit Card
+            </div>
+
+            <form id="authForm" onsubmit="return false;">
+                <div class="form-group">
+                    <label>👤 Child's Name</label>
+                    <input type="text" id="childName" placeholder="Enter child's full name..." required />
+                </div>
+
+                <div class="form-group">
+                    <label>🎂 Age</label>
+                    <select id="childAge" required>
+                        <option value="">Select age...</option>
+                        <option value="3">3 years</option>
+                        <option value="4">4 years</option>
+                        <option value="5">5 years</option>
+                        <option value="6">6 years</option>
+                        <option value="7">7 years</option>
+                        <option value="8">8 years</option>
+                        <option value="9">9 years</option>
+                        <option value="10">10 years</option>
+                        <option value="11">11 years</option>
+                        <option value="12">12 years</option>
+                        <option value="13">13 years</option>
+                        <option value="14">14 years</option>
+                        <option value="15">15 years</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>📚 Grade</label>
+                    <select id="childGrade" required>
+                        <option value="">Select grade...</option>
+                        <option value="Pre-K">Pre-K</option>
+                        <option value="Kindergarten">Kindergarten</option>
+                        <option value="Grade 1">Grade 1</option>
+                        <option value="Grade 2">Grade 2</option>
+                        <option value="Grade 3">Grade 3</option>
+                        <option value="Grade 4">Grade 4</option>
+                        <option value="Grade 5">Grade 5</option>
+                        <option value="Grade 6">Grade 6</option>
+                        <option value="Grade 7">Grade 7</option>
+                        <option value="Grade 8">Grade 8</option>
+                        <option value="Grade 9">Grade 9</option>
+                        <option value="Grade 10">Grade 10</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>📧 Parent's Email</label>
+                    <input type="email" id="parentEmail" placeholder="parent@email.com" required />
+                </div>
+
+                <div class="form-group">
+                    <label>🔑 Create Password (4+ characters)</label>
+                    <input type="password" id="childPassword" placeholder="Create a password..." minlength="4" required />
+                </div>
+
+                <div id="authError" class="auth-error"></div>
+                <div id="authSuccess" class="auth-success"></div>
+
+                <button type="submit" class="auth-btn" id="authBtn">🚀 Start Free Trial</button>
+
+                <div class="auth-divider">Already have an account?</div>
+
+                <button type="button" class="auth-btn auth-btn-secondary" id="loginBtn">🔐 Login</button>
+            </form>
+
+            <div class="auth-footer">
+                🧙 <span class="brand">WizKids Academy</span> · © 2026 All Rights Reserved
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    MAIN GAME
+    ============================================================ -->
+    <div class="game-container-wrapper" id="gameWrapper">
+        <div class="game-container" id="gameContainer">
+
+            <!-- HEADER -->
+            <div class="header">
+                <div class="header-left">
+                    <span class="brand-icon">🧙</span>
+                    <div>
+                        <h1>WizKids Academy</h1>
+                        <span class="brand-sub">✨ Little Minds Become Legends</span>
+                    </div>
+                </div>
+                <div style="display:flex; gap:4px; align-items:center; flex-wrap:wrap;">
+                    <div class="level-badge">
+                        📚 Level <span id="levelBadge">1</span>
+                        <span class="sub" id="levelNameDisplay">Beginner</span>
+                    </div>
+                    <button class="logout-btn" id="logoutBtn">🚪</button>
+                </div>
+            </div>
+
+            <div class="sub-text">✨ Read · Write · Speak · <span class="gold">Identify</span> · Build</div>
+
+            <!-- TRIAL BANNER -->
+            <div class="trial-banner">
+                <div class="text">
+                    🎁 Free Trial · <span class="days-left" id="daysLeft">30</span> days left
+                </div>
+                <button class="upgrade-btn" id="upgradeBtn">⭐ Upgrade</button>
+            </div>
+
+            <!-- SECURITY BADGE -->
+            <div class="security-badge">
+                <span>🔒 Protected</span>
+                <span>© 2026 WizKids</span>
+            </div>
+
+            <!-- USER INFO -->
+            <div style="display:flex; justify-content:center; gap:6px; margin:2px 0 4px 0; flex-wrap:wrap;">
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">🧒</div>
+                    <div>
+                        <div class="user-name-display" id="userNameDisplay">Student</div>
+                        <div class="user-grade" id="userGradeDisplay">Grade 1</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MASTERY -->
+            <div class="mastery-section">
+                <div class="mastery-label">
+                    <span>🎯 Mastery Progress</span>
+                    <span id="masteryPercent">0%</span>
+                </div>
+                <div class="mastery-bar">
+                    <div class="mastery-fill" id="masteryFill"></div>
+                </div>
+            </div>
+
+            <!-- SKILL BADGES -->
+            <div class="skill-badges">
+                <span class="skill-badge">📖 Read <span class="num" id="readCount">0</span></span>
+                <span class="skill-badge">✍️ Write <span class="num" id="writeCount">0</span></span>
+                <span class="skill-badge">🔍 Identify <span class="num" id="identifyCount">0</span></span>
+                <span class="skill-badge">📝 Sentences <span class="num" id="sentenceCount">0</span></span>
+                <button class="dashboard-toggle" id="dashboardToggle">📊</button>
+            </div>
+
+            <!-- DASHBOARD -->
+            <div class="dashboard-panel" id="dashboardPanel">
+                <h3>📊 Progress — <span id="dashboardName">Student</span></h3>
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <div class="label">⭐ Score</div>
+                        <div class="value gold" id="dashScore">0</div>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="label">🔥 Streak</div>
+                        <div class="value pink" id="dashStreak">0</div>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="label">📚 Words</div>
+                        <div class="value blue" id="dashWords">0</div>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="label">🏆 Stars</div>
+                        <div class="value gold" id="dashStars">0</div>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="label">🎯 Mastery</div>
+                        <div class="value green" id="dashMastery">0%</div>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="label">📝 Sentences</div>
+                        <div class="value purple" id="dashSentences">0</div>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="label">🔍 Identified</div>
+                        <div class="value blue" id="dashIdentified">0</div>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="label">📚 Level</div>
+                        <div class="value gold" id="dashLevel">1</div>
+                        <div class="sub-value" id="dashLevelName">Beginner</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DISPLAY -->
+            <div class="word-display" id="wordDisplay">
+                <div class="word-emoji" id="wordEmoji">🐱</div>
+                <div class="word-text" id="wordText">CAT</div>
+                <div class="word-hint" id="wordHint">👆 Type the word below</div>
+            </div>
+
+            <!-- GUIDED INSTRUCTIONS (Sentence Mode) -->
+            <div class="guided-instructions" id="guidedInstructions">
+                <div class="step">
+                    <span class="num">1</span>
+                    <span>Look at the <span class="highlight">emoji</span> and read the <span class="highlight">hint</span></span>
+                </div>
+                <div class="step">
+                    <span class="num">2</span>
+                    <span><span class="highlight">Tap</span> a word below to add it to the sentence</span>
+                </div>
+                <div class="step">
+                    <span class="num">3</span>
+                    <span><span class="highlight">Tap</span> a word in the sentence to remove it</span>
+                </div>
+                <div class="step">
+                    <span class="num">4</span>
+                    <span>Click <span class="highlight">"Check"</span> to see if you're right!</span>
+                </div>
+            </div>
+
+            <!-- CHOICES (Identify Mode) -->
+            <div class="choices-area" id="choicesArea" style="display:none;"></div>
+
+            <!-- SCRAMBLED (Sentence Mode) -->
+            <div class="scrambled-area" id="scrambledArea"></div>
+
+            <!-- SENTENCE BUILD -->
+            <div class="sentence-build" id="sentenceBuild"></div>
+
+            <!-- CORRECTION AREA (Sentence Mode) -->
+            <div class="correction-area" id="correctionArea">
+                <div class="feedback-text info" id="feedbackText">💡 Tap a word to start building your sentence</div>
+                <div class="correction-detail" id="correctionDetail"></div>
+            </div>
+
+            <!-- MODE TOGGLE -->
+            <div class="mode-toggle">
+                <button class="mode-btn active" id="modeSee" data-mode="see">
+                    <span class="icon">👀</span> See
+                </button>
+                <button class="mode-btn" id="modeHide" data-mode="hide">
+                    <span class="icon">🙈</span> Recall
+                </button>
+                <button class="mode-btn" id="modeIdentify" data-mode="identify">
+                    <span class="icon">🔍</span> Identify
+                </button>
+                <button class="mode-btn" id="modeSentence" data-mode="sentence">
+                    <span class="icon">📝</span> Build
+                </button>
+            </div>
+
+            <!-- SPEAKER -->
+            <button class="speaker-btn" id="speakerBtn">
+                🔊 <span>Listen</span>
+            </button>
+
+            <!-- INPUT -->
+            <div class="input-area">
+                <input class="word-input" id="wordInput" type="text" placeholder="Type the word..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+                <button class="btn btn-primary" id="checkBtn">✨ Check</button>
+            </div>
+
+            <!-- FEEDBACK -->
+            <div class="feedback info" id="feedback">
+                💡 Type the word, then click "Check"
+            </div>
+
+            <!-- STATS -->
+            <div class="stats">
+                <div class="stat-item">⭐ Score <strong class="gold" id="scoreDisplay">0</strong></div>
+                <div class="stat-item">🔥 Streak <strong class="pink" id="streakDisplay">0</strong></div>
+                <div class="stat-item">📚 Words <strong class="blue" id="wordsLearnedDisplay">0</strong></div>
+                <div class="stat-item">🏆 Stars <strong class="purple" id="starsDisplay">⭐0</strong></div>
+            </div>
+
+            <!-- LEVEL PROGRESS -->
+            <div class="level-progress">
+                <div class="level-progress-fill" id="levelProgressFill"></div>
+            </div>
+            <div class="level-text" id="levelProgressText">0 / 10 to next level</div>
+
+            <!-- BUTTON GROUP -->
+            <div class="btn-group">
+                <button class="btn btn-success" id="nextBtn">➡️ Next</button>
+                <button class="btn btn-secondary" id="hintBtn">💡 Hint</button>
+                <button class="btn btn-secondary" id="revealBtn">🔍 Reveal</button>
+                <button class="btn btn-purple" id="clearBtn">🧹 Clear</button>
+                <button class="btn btn-danger" id="resetBtn">🔄 Reset</button>
+            </div>
+
+            <!-- FOOTER -->
+            <div class="game-footer">
+                🧙 <span class="brand">WizKids Academy</span> · © 2026 All Rights Reserved
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ============================================================
+    CERTIFICATE
+    ============================================================ -->
+    <div class="certificate-overlay" id="certificateOverlay">
+        <div class="certificate-wrapper">
+            <div class="certificate" id="certificate">
+                <div class="top-ornament">✦ ✧ ✦ ✧ ✦</div>
+                <span class="badge">🧙</span>
+                <h2>🏆 Certificate of Excellence 🏆</h2>
+                <div class="sub-title">🌟 Proudly Presented to</div>
+                <div class="name" id="certName">Young Wizard</div>
+                <div class="divider"></div>
+                <div class="achievement">
+                    for completing the <span>WizKids Academy</span><br />
+                    with outstanding dedication and focus!
+                </div>
+                <div class="stats-cert">
+                    <div class="stat-box">📚 Words <span id="certWords">0</span></div>
+                    <div class="stat-box">⭐ Score <span id="certScore">0</span></div>
+                    <div class="stat-box">🏆 Level <span id="certLevel">0</span></div>
+                    <div class="stat-box">📝 Sentences <span id="certSentences">0</span></div>
+                    <div class="stat-box">🔍 Identified <span id="certIdentified">0</span></div>
+                </div>
+                <div class="quote">
+                    "The mind is not a vessel to be filled, but a fire to be kindled."
+                </div>
+                <span class="gold-seal">🏅</span>
+                <div class="footer">
+                    <div class="date">📅 <span id="certDate"></span></div>
+                    <div class="signature">
+                        <span class="sig-line"></span>
+                        ✨ WizKids Academy
+                    </div>
+                </div>
+                <div class="brand-watermark">WizKids Academy · © 2026</div>
+            </div>
+            <div class="cert-actions">
+                <button class="cert-close-btn" id="certCloseBtn">🎉 Continue</button>
+                <button class="print-btn" id="printCertBtn">🖨️ Print</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        //  WIZKIDS ACADEMY - COMPLETE GAME ENGINE
+        //  © 2026 WizKids Academy. All Rights Reserved.
+        // ============================================================
+
+        // --- SECURITY: Anti-Tamper Check ---
+        (function securityCheck() {
+            document.addEventListener('contextmenu', function(e) {
+                e.preventDefault();
+                return false;
+            });
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'F12' ||
+                    (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) ||
+                    (e.ctrlKey && e.key === 'U')) {
+                    e.preventDefault();
+                    return false;
+                }
+            });
+            console.log('🧙 WizKids Academy · Protected by WizKids Security™');
+            console.log('© 2026 All Rights Reserved');
+        })();
+
+        // ============================================================
+        //  DATA / WORD BANKS
+        // ============================================================
+
+        // --- Complete WORD BANK (Levels 1-12) ---
+        const WORD_BANK = {
+            1: { name: 'Beginner', words: [
+                    { word: 'CAT', emoji: '🐱', hint: 'A furry pet that says meow' },
+                    { word: 'DOG', emoji: '🐶', hint: 'A loyal pet that says woof' },
+                    { word: 'SUN', emoji: '☀️', hint: 'The big bright thing in the sky' },
+                    { word: 'CAR', emoji: '🚗', hint: 'A vehicle with 4 wheels' },
+                    { word: 'HAT', emoji: '🧢', hint: 'You wear it on your head' },
+                    { word: 'BAT', emoji: '🦇', hint: 'A flying animal that comes out at night' },
+                    { word: 'MAP', emoji: '🗺️', hint: 'Shows you where places are' },
+                    { word: 'BUG', emoji: '🐛', hint: 'A small creepy crawly' },
+                    { word: 'CUP', emoji: '☕', hint: 'You drink from it' },
+                    { word: 'BED', emoji: '🛏️', hint: 'Where you sleep' },
+                ] },
+            2: { name: 'Starter', words: [
+                    { word: 'FISH', emoji: '🐟', hint: 'An animal that swims in water' },
+                    { word: 'BIRD', emoji: '🐦', hint: 'An animal with wings that flies' },
+                    { word: 'TREE', emoji: '🌳', hint: 'A tall plant with leaves' },
+                    { word: 'BOOK', emoji: '📚', hint: 'You read it to learn' },
+                    { word: 'STAR', emoji: '⭐', hint: 'Shines brightly in the night sky' },
+                    { word: 'MOON', emoji: '🌙', hint: 'Glows at night in the sky' },
+                    { word: 'ROSE', emoji: '🌹', hint: 'A beautiful red flower' },
+                    { word: 'DUCK', emoji: '🦆', hint: 'A bird that says quack' },
+                    { word: 'FROG', emoji: '🐸', hint: 'A green animal that jumps' },
+                    { word: 'LION', emoji: '🦁', hint: 'The king of the jungle' },
+                ] },
+            3: { name: 'Explorer', words: [
+                    { word: 'APPLE', emoji: '🍎', hint: 'A red or green fruit' },
+                    { word: 'HAPPY', emoji: '😊', hint: 'How you feel when you smile' },
+                    { word: 'SMILE', emoji: '😄', hint: 'What you do when you are happy' },
+                    { word: 'MAGIC', emoji: '✨', hint: 'Something that seems impossible' },
+                    { word: 'WATER', emoji: '💧', hint: 'You drink it to stay alive' },
+                    { word: 'LIGHT', emoji: '💡', hint: 'The opposite of dark' },
+                    { word: 'MUSIC', emoji: '🎵', hint: 'Sounds that make you want to dance' },
+                    { word: 'GREEN', emoji: '🟢', hint: 'The colour of grass' },
+                    { word: 'BRAIN', emoji: '🧠', hint: 'The organ you use to think' },
+                    { word: 'HEART', emoji: '❤️', hint: 'It pumps blood in your body' },
+                ] },
+            4: { name: 'Adventurer', words: [
+                    { word: 'TIGER', emoji: '🐯', hint: 'A big cat with stripes' },
+                    { word: 'CLOUD', emoji: '☁️', hint: 'White and fluffy in the sky' },
+                    { word: 'FLOWER', emoji: '🌸', hint: 'A beautiful plant with petals' },
+                    { word: 'PAPER', emoji: '📄', hint: 'You write on it' },
+                    { word: 'MONEY', emoji: '💰', hint: 'You use it to buy things' },
+                    { word: 'FAMILY', emoji: '👨‍👩‍👧‍👦', hint: 'The people you love most' },
+                    { word: 'FRIEND', emoji: '🤝', hint: 'Someone you like to play with' },
+                    { word: 'SCHOOL', emoji: '🏫', hint: 'Where you go to learn' },
+                    { word: 'PENCIL', emoji: '✏️', hint: 'You use it to write' },
+                    { word: 'RABBIT', emoji: '🐰', hint: 'A small animal with long ears' },
+                ] },
+            5: { name: 'Champion', words: [
+                    { word: 'BANANA', emoji: '🍌', hint: 'A yellow fruit that monkeys love' },
+                    { word: 'BUTTER', emoji: '🧈', hint: 'A yellow spread for bread' },
+                    { word: 'CANDLE', emoji: '🕯️', hint: 'It burns and gives light' },
+                    { word: 'DANCER', emoji: '💃', hint: 'Someone who moves to music' },
+                    { word: 'EAGLE', emoji: '🦅', hint: 'A big bird that flies high' },
+                    { word: 'GARDEN', emoji: '🌿', hint: 'Where flowers and plants grow' },
+                    { word: 'HONEY', emoji: '🍯', hint: 'Sweet stuff made by bees' },
+                    { word: 'ISLAND', emoji: '🏝️', hint: 'Land surrounded by water' },
+                    { word: 'JUNGLE', emoji: '🌴', hint: 'A thick forest with wild animals' },
+                    { word: 'KITTEN', emoji: '🐱', hint: 'A baby cat' },
+                ] },
+            6: { name: 'Hero', words: [
+                    { word: 'LOLLY', emoji: '🍭', hint: 'A sweet treat on a stick' },
+                    { word: 'MOUNTAIN', emoji: '🏔️', hint: 'A very tall hill' },
+                    { word: 'NATURE', emoji: '🌿', hint: 'All the trees, plants, and animals' },
+                    { word: 'OCEAN', emoji: '🌊', hint: 'A very big sea' },
+                    { word: 'PUPPY', emoji: '🐕', hint: 'A baby dog' },
+                    { word: 'QUEEN', emoji: '👑', hint: 'A female ruler' },
+                    { word: 'RIVER', emoji: '🏞️', hint: 'A long flowing water' },
+                    { word: 'SILVER', emoji: '🥈', hint: 'A shiny grey metal' },
+                    { word: 'TURTLE', emoji: '🐢', hint: 'A slow animal with a shell' },
+                    { word: 'UNICORN', emoji: '🦄', hint: 'A magical horse with a horn' },
+                ] },
+            7: { name: 'Master', words: [
+                    { word: 'VIOLIN', emoji: '🎻', hint: 'A musical instrument played with a bow' },
+                    { word: 'WINDOW', emoji: '🪟', hint: 'You look through it to see outside' },
+                    { word: 'YELLOW', emoji: '🟡', hint: 'The colour of the sun' },
+                    { word: 'ZEBRA', emoji: '🦓', hint: 'A black and white striped animal' },
+                    { word: 'ANGEL', emoji: '👼', hint: 'A heavenly being with wings' },
+                    { word: 'BOTTLE', emoji: '🍾', hint: 'You put drinks in it' },
+                    { word: 'CIRCLE', emoji: '⭕', hint: 'A round shape' },
+                    { word: 'DRAGON', emoji: '🐉', hint: 'A mythical fire-breathing creature' },
+                    { word: 'ELEPHANT', emoji: '🐘', hint: 'A very big animal with a trunk' },
+                    { word: 'FALCON', emoji: '🦅', hint: 'A fast hunting bird' },
+                ] },
+            8: { name: 'Genius', words: [
+                    { word: 'GALAXY', emoji: '🌌', hint: 'A huge group of stars' },
+                    { word: 'HARMONY', emoji: '🎶', hint: 'When things sound nice together' },
+                    { word: 'JOURNEY', emoji: '🧳', hint: 'A long trip or adventure' },
+                    { word: 'KNOWLEDGE', emoji: '🧠', hint: 'What you learn and remember' },
+                    { word: 'LIBRARY', emoji: '📚', hint: 'A place with many books' },
+                    { word: 'MYSTERY', emoji: '❓', hint: 'Something that is hard to understand' },
+                    { word: 'NUGGET', emoji: '🍗', hint: 'A small piece of gold or chicken' },
+                    { word: 'ORANGE', emoji: '🍊', hint: 'A fruit that is also a colour' },
+                    { word: 'PIRATE', emoji: '🏴‍☠️', hint: 'A sailor who steals treasure' },
+                    { word: 'ROCKET', emoji: '🚀', hint: 'A spaceship that goes to space' },
+                ] },
+            9: { name: 'Legend', words: [
+                    { word: 'SCIENCE', emoji: '🔬', hint: 'Learning how things work' },
+                    { word: 'TREASURE', emoji: '💎', hint: 'Valuable gold and jewels' },
+                    { word: 'UNIVERSE', emoji: '🌠', hint: 'Everything that exists' },
+                    { word: 'WIZARD', emoji: '🧙', hint: 'A magical person who casts spells' },
+                    { word: 'BALANCE', emoji: '⚖️', hint: 'When things are even and fair' },
+                    { word: 'CRYSTAL', emoji: '💎', hint: 'A clear, shiny stone' },
+                    { word: 'DESTINY', emoji: '🔮', hint: 'What is meant to happen to you' },
+                    { word: 'ENERGY', emoji: '⚡', hint: 'Power that makes things move' },
+                    { word: 'FREEDOM', emoji: '🕊️', hint: 'Being able to do what you want' },
+                    { word: 'GRATEFUL', emoji: '🙏', hint: 'Feeling thankful' },
+                ] },
+            10: { name: 'Sage', words: [
+                    { word: 'INSPIRE', emoji: '💡', hint: 'To give someone a good idea' },
+                    { word: 'KINDNESS', emoji: '🤗', hint: 'Being nice and caring' },
+                    { word: 'LIMITLESS', emoji: '♾️', hint: 'Having no limits or end' },
+                    { word: 'MIRACLE', emoji: '✨', hint: 'Something amazing that seems impossible' },
+                    { word: 'PATIENCE', emoji: '🧘', hint: 'Waiting calmly without getting upset' },
+                    { word: 'RESPECT', emoji: '🙌', hint: 'Treating others the way you want' },
+                    { word: 'STRENGTH', emoji: '💪', hint: 'Being physically or mentally strong' },
+                    { word: 'THOUGHT', emoji: '💭', hint: 'An idea in your mind' },
+                    { word: 'VICTORY', emoji: '🏆', hint: 'Winning after a challenge' },
+                    { word: 'WISDOM', emoji: '🦉', hint: 'Knowing what is right and true' },
+                ] },
+            11: { name: 'Mastermind', words: [
+                    { word: 'BRILLIANT', emoji: '💎', hint: 'Very smart and bright' },
+                    { word: 'COURAGE', emoji: '🦁', hint: 'Being brave even when scared' },
+                    { word: 'DILIGENT', emoji: '🐝', hint: 'Working hard and carefully' },
+                    { word: 'EXCELLENT', emoji: '⭐', hint: 'Very, very good' },
+                    { word: 'FANTASTIC', emoji: '🌈', hint: 'Really wonderful and great' },
+                    { word: 'IMAGINE', emoji: '🎨', hint: 'To create pictures in your mind' },
+                    { word: 'JUBILANT', emoji: '🎉', hint: 'Very happy and joyful' },
+                    { word: 'MAGNIFICENT', emoji: '🏛️', hint: 'Very grand and beautiful' },
+                    { word: 'RESILIENT', emoji: '🌀', hint: 'Being able to bounce back' },
+                    { word: 'TRIUMPH', emoji: '🏅', hint: 'A big victory or success' },
+                ] },
+            12: { name: 'Grand Master', words: [
+                    { word: 'ASTONISHING', emoji: '🌟', hint: 'So surprising it\'s amazing' },
+                    { word: 'EXTRAORDINARY', emoji: '🦄', hint: 'Very special and unusual' },
+                    { word: 'INCREDIBLE', emoji: '🤯', hint: 'So good it\'s hard to believe' },
+                    { word: 'PHENOMENAL', emoji: '🌠', hint: 'Really remarkable and outstanding' },
+                    { word: 'SPECTACULAR', emoji: '🎆', hint: 'Very impressive and grand' },
+                    { word: 'UNBELIEVABLE', emoji: '😲', hint: 'So amazing you can\'t believe it' },
+                    { word: 'WONDERFUL', emoji: '🌺', hint: 'Full of wonder and joy' },
+                    { word: 'ADVENTURE', emoji: '🧭', hint: 'An exciting and brave journey' },
+                    { word: 'CREATIVITY', emoji: '🎨', hint: 'The ability to imagine and create' },
+                    { word: 'POTENTIAL', emoji: '🚀', hint: 'All the great things you can become' },
+                ] }
+        };
+
+        // --- SENTENCE BANK (Levels 13-15) ---
+        const SENTENCE_BANK = {
+            13: { name: 'Sentence Builder', sentences: [
+                    { words: ['The', 'cat', 'is', 'sleeping'], emoji: '😺', hint: 'A furry pet is resting',
+                        guide: 'Start with "The", then add the animal, then say what it is doing' },
+                    { words: ['The', 'dog', 'runs', 'fast'], emoji: '🐕', hint: 'A pet that moves quickly',
+                        guide: 'Start with "The", then add the animal, then say what it does' },
+                    { words: ['The', 'sun', 'is', 'bright'], emoji: '☀️', hint: 'The sky is shining',
+                        guide: 'Start with "The", then add the thing, then say what it is' },
+                    { words: ['I', 'like', 'to', 'read'], emoji: '📚', hint: 'You enjoy books',
+                        guide: 'Start with "I", then say what you like, then what you do' },
+                    { words: ['We', 'play', 'every', 'day'], emoji: '🎮', hint: 'You have fun daily',
+                        guide: 'Start with "We", then say what you do, then when you do it' }
+                ] },
+            14: { name: 'Sentence Master', sentences: [
+                    { words: ['The', 'girl', 'is', 'reading', 'a', 'book'], emoji: '👧', hint: 'A child is learning from a book',
+                        guide: 'Start with "The", add the person, then what they are doing' },
+                    { words: ['The', 'bird', 'flies', 'in', 'the', 'sky'], emoji: '🕊️', hint: 'An animal moves through the air',
+                        guide: 'Start with "The", add the animal, then where it goes' },
+                    { words: ['I', 'love', 'to', 'eat', 'apples'], emoji: '🍎', hint: 'You enjoy a red fruit',
+                        guide: 'Start with "I", then what you love, then what you love to do' },
+                    { words: ['We', 'are', 'going', 'to', 'school'], emoji: '🏫', hint: 'You are heading to learn',
+                        guide: 'Start with "We", then what you are doing, then where' },
+                    { words: ['My', 'friend', 'is', 'very', 'kind'], emoji: '🤝', hint: 'Someone you care about is nice',
+                        guide: 'Start with "My", add the person, then describe them' }
+                ] },
+            15: { name: 'Sentence Grand Master', sentences: [
+                    { words: ['The', 'moon', 'shines', 'brightly', 'at', 'night'], emoji: '🌙', hint: 'The sky lights up after dark',
+                        guide: 'Start with "The", add the object, then what it does, then when' },
+                    { words: ['We', 'should', 'always', 'be', 'grateful'], emoji: '🙏', hint: 'Being thankful is important',
+                        guide: 'Start with "We", then what we should do, then how often' },
+                    { words: ['I', 'believe', 'I', 'can', 'achieve', 'anything'], emoji: '🚀', hint: 'You have the power to succeed',
+                        guide: 'Start with "I", then what you believe, then what you can do' },
+                    { words: ['The', 'wizard', 'casts', 'a', 'magic', 'spell'], emoji: '🧙', hint: 'A magical person performs magic',
+                        guide: 'Start with "The", add the person, then what they do' },
+                    { words: ['Dreams', 'can', 'become', 'reality'], emoji: '💭', hint: 'Your hopes can come true',
+                        guide: 'Start with "Dreams", then what they can do, then what they become' }
+                ] }
+        };
+
+        // --- IDENTIFICATION BANK ---
+        const IDENTIFICATION_ITEMS = [
+            { name: 'Cat', emoji: '🐱', category: 'animal' },
+            { name: 'Dog', emoji: '🐶', category: 'animal' },
+            { name: 'Lion', emoji: '🦁', category: 'animal' },
+            { name: 'Tiger', emoji: '🐯', category: 'animal' },
+            { name: 'Elephant', emoji: '🐘', category: 'animal' },
+            { name: 'Monkey', emoji: '🐵', category: 'animal' },
+            { name: 'Panda', emoji: '🐼', category: 'animal' },
+            { name: 'Rabbit', emoji: '🐰', category: 'animal' },
+            { name: 'Bear', emoji: '🐻', category: 'animal' },
+            { name: 'Fox', emoji: '🦊', category: 'animal' },
+            { name: 'Frog', emoji: '🐸', category: 'animal' },
+            { name: 'Bird', emoji: '🐦', category: 'animal' },
+            { name: 'Fish', emoji: '🐟', category: 'animal' },
+            { name: 'Whale', emoji: '🐳', category: 'animal' },
+            { name: 'Dolphin', emoji: '🐬', category: 'animal' },
+            { name: 'Eagle', emoji: '🦅', category: 'animal' },
+            { name: 'Owl', emoji: '🦉', category: 'animal' },
+            { name: 'Bat', emoji: '🦇', category: 'animal' },
+            { name: 'Penguin', emoji: '🐧', category: 'animal' },
+            { name: 'Apple', emoji: '🍎', category: 'food' },
+            { name: 'Banana', emoji: '🍌', category: 'food' },
+            { name: 'Orange', emoji: '🍊', category: 'food' },
+            { name: 'Grapes', emoji: '🍇', category: 'food' },
+            { name: 'Watermelon', emoji: '🍉', category: 'food' },
+            { name: 'Strawberry', emoji: '🍓', category: 'food' },
+            { name: 'Pizza', emoji: '🍕', category: 'food' },
+            { name: 'Burger', emoji: '🍔', category: 'food' },
+            { name: 'Ice Cream', emoji: '🍦', category: 'food' },
+            { name: 'Cake', emoji: '🎂', category: 'food' },
+            { name: 'Car', emoji: '🚗', category: 'object' },
+            { name: 'Bus', emoji: '🚌', category: 'object' },
+            { name: 'Train', emoji: '🚂', category: 'object' },
+            { name: 'Airplane', emoji: '✈️', category: 'object' },
+            { name: 'Boat', emoji: '⛵', category: 'object' },
+            { name: 'Bicycle', emoji: '🚲', category: 'object' },
+            { name: 'Book', emoji: '📚', category: 'object' },
+            { name: 'Pencil', emoji: '✏️', category: 'object' },
+            { name: 'Phone', emoji: '📱', category: 'object' },
+            { name: 'Laptop', emoji: '💻', category: 'object' },
+            { name: 'Clock', emoji: '🕐', category: 'object' },
+            { name: 'Umbrella', emoji: '☂️', category: 'object' },
+            { name: 'Key', emoji: '🔑', category: 'object' },
+            { name: 'Gift', emoji: '🎁', category: 'object' },
+            { name: 'Balloon', emoji: '🎈', category: 'object' },
+            { name: 'House', emoji: '🏠', category: 'object' },
+            { name: 'Tree', emoji: '🌳', category: 'object' },
+            { name: 'Moon', emoji: '🌙', category: 'object' },
+            { name: 'Star', emoji: '⭐', category: 'object' },
+            { name: 'Sun', emoji: '☀️', category: 'object' },
+            { name: 'Rainbow', emoji: '🌈', category: 'object' },
+        ];
+
+        const TOTAL_WORD_LEVELS = Object.keys(WORD_BANK).length;
+        const TOTAL_SENTENCE_LEVELS = Object.keys(SENTENCE_BANK).length;
+        const TOTAL_LEVELS = TOTAL_WORD_LEVELS + TOTAL_SENTENCE_LEVELS;
+        const WORDS_PER_LEVEL = 10;
+
+        // --- Motivational ---
+        const AFFIRMATIONS = [
+            '🌟 Amazing! You\'re a true wizard!', '🎉 Brilliant! Your brain is growing!',
+            '⭐ You\'re getting so smart! Keep going!', '✨ Incredible! You\'re a genius!',
+            '🏆 You\'re a champion learner!', '💪 Strong mind! You\'re unstoppable!',
+            '🌈 You\'re shining bright like a star!', '🔥 On fire! Absolutely brilliant!',
+            '📚 You\'re a reading superstar!', '🚀 Sky\'s the limit! You\'re soaring!'
+        ];
+
+        const ENCOURAGEMENTS = [
+            '💪 Almost! You\'ve got this, try again!', '🧠 Keep going! Practice makes perfect!',
+            '✨ Close! Look again and try!', '🌟 You\'re learning! That\'s what matters!',
+            '💡 Take a breath and try one more time!', '🌱 Every mistake helps you grow!',
+            '🎯 Focus! You\'re closer than you think!'
+        ];
+
+        const SENTENCE_AFFIRMATIONS = [
+            '📝 Beautiful sentence! You\'re a writer!', '✍️ Amazing! You built that sentence perfectly!',
+            '📖 Wonderful! You\'re becoming a storyteller!', '🌟 Fantastic! Words flow from you!',
+            '🏆 Brilliant! You\'re a sentence master!', '🎉 Excellent! That was perfectly constructed!',
+            '💪 Great job! You\'re getting so good at this!'
+        ];
+
+        const IDENTIFY_AFFIRMATIONS = [
+            '🔍 You\'re a great observer!', '👀 Sharp eyes! You identified it perfectly!',
+            '🌟 Amazing! You know your objects!', '🎯 Perfect! You\'re a natural detective!',
+            '🏆 Brilliant observation skills!'
+        ];
+
+        const CORRECTION_MESSAGES = [
+            'Oops! That word doesn\'t belong there. Try swapping it.',
+            'Not quite! Look at the hint and try again.',
+            'Almost! That word should come later in the sentence.',
+            'Good try! The correct word order is different.',
+            'Remember to follow the pattern shown in the guide!'
+        ];
+
+        // ============================================================
+        //  DOM REFERENCES
+        // ============================================================
+
+        // Auth
+        const authContainer = document.getElementById('authContainer');
+        const authForm = document.getElementById('authForm');
+        const authBtn = document.getElementById('authBtn');
+        const loginBtn = document.getElementById('loginBtn');
+        const authError = document.getElementById('authError');
+        const authSuccess = document.getElementById('authSuccess');
+        const childNameInput = document.getElementById('childName');
+        const childAgeInput = document.getElementById('childAge');
+        const childGradeInput = document.getElementById('childGrade');
+        const parentEmailInput = document.getElementById('parentEmail');
+        const childPasswordInput = document.getElementById('childPassword');
+
+        // Game
+        const gameWrapper = document.getElementById('gameWrapper');
+        const userNameDisplay = document.getElementById('userNameDisplay');
+        const userGradeDisplay = document.getElementById('userGradeDisplay');
+        const userAvatar = document.getElementById('userAvatar');
+        const daysLeftDisplay = document.getElementById('daysLeft');
+
+        // Dashboard
+        const dashboardToggle = document.getElementById('dashboardToggle');
+        const dashboardPanel = document.getElementById('dashboardPanel');
+        const dashboardName = document.getElementById('dashboardName');
+        const dashScore = document.getElementById('dashScore');
+        const dashStreak = document.getElementById('dashStreak');
+        const dashWords = document.getElementById('dashWords');
+        const dashStars = document.getElementById('dashStars');
+        const dashMastery = document.getElementById('dashMastery');
+        const dashSentences = document.getElementById('dashSentences');
+        const dashIdentified = document.getElementById('dashIdentified');
+        const dashLevel = document.getElementById('dashLevel');
+        const dashLevelName = document.getElementById('dashLevelName');
+
+        // Display
+        const wordDisplay = document.getElementById('wordDisplay');
+        const wordEmoji = document.getElementById('wordEmoji');
+        const wordText = document.getElementById('wordText');
+        const wordHint = document.getElementById('wordHint');
+        const wordInput = document.getElementById('wordInput');
+        const checkBtn = document.getElementById('checkBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const hintBtn = document.getElementById('hintBtn');
+        const revealBtn = document.getElementById('revealBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const speakerBtn = document.getElementById('speakerBtn');
+        const feedback = document.getElementById('feedback');
+
+        // Stats
+        const scoreDisplay = document.getElementById('scoreDisplay');
+        const streakDisplay = document.getElementById('streakDisplay');
+        const levelBadge = document.getElementById('levelBadge');
+        const levelNameDisplay = document.getElementById('levelNameDisplay');
+        const wordsLearnedDisplay = document.getElementById('wordsLearnedDisplay');
+        const starsDisplay = document.getElementById('starsDisplay');
+        const masteryFill = document.getElementById('masteryFill');
+        const masteryPercent = document.getElementById('masteryPercent');
+        const levelProgressFill = document.getElementById('levelProgressFill');
+        const levelProgressText = document.getElementById('levelProgressText');
+
+        // Sentence-specific
+        const scrambledArea = document.getElementById('scrambledArea');
+        const sentenceBuild = document.getElementById('sentenceBuild');
+        const choicesArea = document.getElementById('choicesArea');
+        const guidedInstructions = document.getElementById('guidedInstructions');
+        const correctionArea = document.getElementById('correctionArea');
+        const feedbackText = document.getElementById('feedbackText');
+        const correctionDetail = document.getElementById('correctionDetail');
+
+        // Skill badges
+        const readCount = document.getElementById('readCount');
+        const writeCount = document.getElementById('writeCount');
+        const identifyCount = document.getElementById('identifyCount');
+        const sentenceCount = document.getElementById('sentenceCount');
+
+        // Certificate
+        const certificateOverlay = document.getElementById('certificateOverlay');
+        const certCloseBtn = document.getElementById('certCloseBtn');
+        const printCertBtn = document.getElementById('printCertBtn');
+        const certName = document.getElementById('certName');
+        const certWords = document.getElementById('certWords');
+        const certScore = document.getElementById('certScore');
+        const certLevel = document.getElementById('certLevel');
+        const certSentences = document.getElementById('certSentences');
+        const certIdentified = document.getElementById('certIdentified');
+        const certDate = document.getElementById('certDate');
+
+        // Mode buttons
+        const modeSee = document.getElementById('modeSee');
+        const modeHide = document.getElementById('modeHide');
+        const modeIdentify = document.getElementById('modeIdentify');
+        const modeSentence = document.getElementById('modeSentence');
+
+        // ============================================================
+        //  STATE
+        // ============================================================
+
+        const state = {
+            // Word mode state
+            currentWord: null,
+            currentSentence: null,
+            currentIdentifyItem: null,
+            currentLevel: 1,
+            score: 0,
+            streak: 0,
+            wordsLearned: 0,
+            wordsThisLevel: 0,
+            wordsPerLevel: WORDS_PER_LEVEL,
+            isAnswered: false,
+            totalWords: 0,
+            stars: 0,
+            masteredWords: [],
+            masteredSentences: [],
+            identifiedItems: [],
+            sentencesBuilt: 0,
+            identifyCount: 0,
+            isHidden: false,
+            revealed: false,
+            isSentenceMode: false,
+            isIdentifyMode: false,
+            sentenceSlots: [],
+            selectedScrambles: [],
+            allComplete: false,
+            // User data
+            childName: '',
+            childAge: '',
+            childGrade: '',
+            parentEmail: '',
+            trialStartDate: null,
+            trialDays: 30,
+            currentMode: 'see',
+            userLoggedIn: false,
+        };
+
+        // ============================================================
+        //  USER MANAGEMENT
+        // ============================================================
+
+        function saveUserData() {
+            const data = {
+                childName: state.childName,
+                childAge: state.childAge,
+                childGrade: state.childGrade,
+                parentEmail: state.parentEmail,
+                trialStartDate: state.trialStartDate,
+                score: state.score,
+                streak: state.streak,
+                wordsLearned: state.wordsLearned,
+                wordsThisLevel: state.wordsThisLevel,
+                currentLevel: state.currentLevel,
+                stars: state.stars,
+                masteredWords: state.masteredWords,
+                masteredSentences: state.masteredSentences,
+                identifiedItems: state.identifiedItems,
+                sentencesBuilt: state.sentencesBuilt,
+                identifyCount: state.identifyCount,
+                totalWords: state.totalWords,
+                allComplete: state.allComplete,
+                version: '2.0',
+                brand: 'WizKids Academy'
+            };
+            try {
+                const jsonStr = JSON.stringify(data);
+                const encoded = btoa(jsonStr).split('').reverse().join('');
+                localStorage.setItem('wizkids_user_data', encoded);
+            } catch (e) {
+                localStorage.setItem('wizkids_user_data', JSON.stringify(data));
+            }
+        }
+
+        function loadUserData() {
+            try {
+                const saved = localStorage.getItem('wizkids_user_data');
+                if (!saved) return false;
+                let data;
+                try {
+                    const decoded = saved.split('').reverse().join('');
+                    data = JSON.parse(atob(decoded));
+                } catch (e) {
+                    data = JSON.parse(saved);
+                }
+                if (data.brand && data.brand === 'WizKids Academy') {
+                    state.childName = data.childName || '';
+                    state.childAge = data.childAge || '';
+                    state.childGrade = data.childGrade || '';
+                    state.parentEmail = data.parentEmail || '';
+                    state.trialStartDate = data.trialStartDate || null;
+                    state.score = data.score || 0;
+                    state.streak = data.streak || 0;
+                    state.wordsLearned = data.wordsLearned || 0;
+                    state.wordsThisLevel = data.wordsThisLevel || 0;
+                    state.currentLevel = data.currentLevel || 1;
+                    state.stars = data.stars || 0;
+                    state.masteredWords = data.masteredWords || [];
+                    state.masteredSentences = data.masteredSentences || [];
+                    state.identifiedItems = data.identifiedItems || [];
+                    state.sentencesBuilt = data.sentencesBuilt || 0;
+                    state.identifyCount = data.identifyCount || 0;
+                    state.totalWords = data.totalWords || 0;
+                    state.allComplete = data.allComplete || false;
+                    return true;
+                } else {
+                    localStorage.removeItem('wizkids_user_data');
+                    return false;
+                }
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function getTrialDaysLeft() {
+            if (!state.trialStartDate) return 30;
+            const start = new Date(state.trialStartDate);
+            const now = new Date();
+            const diff = Math.floor((now - start) / (1000 * 60 * 60 * 24));
+            return Math.max(0, 30 - diff);
+        }
+
+        // ============================================================
+        //  AUTHENTICATION
+        // ============================================================
+
+        function showAuthError(msg) {
+            authError.textContent = msg;
+            authError.style.display = 'block';
+            authSuccess.style.display = 'none';
+        }
+
+        function showAuthSuccess(msg) {
+            authSuccess.textContent = msg;
+            authSuccess.style.display = 'block';
+            authError.style.display = 'none';
+        }
+
+        function handleSignup(e) {
+            e.preventDefault();
+            const name = childNameInput.value.trim();
+            const age = childAgeInput.value;
+            const grade = childGradeInput.value;
+            const email = parentEmailInput.value.trim();
+            const password = childPasswordInput.value.trim();
+
+            if (!name) { showAuthError('Please enter child\'s name.'); return; }
+            if (!age) { showAuthError('Please select child\'s age.'); return; }
+            if (!grade) { showAuthError('Please select child\'s grade.'); return; }
+            if (!email || !email.includes('@')) { showAuthError('Please enter a valid parent email.'); return; }
+            if (password.length < 4) { showAuthError('Password must be at least 4 characters.'); return; }
+
+            const existing = localStorage.getItem('wizkids_user_data');
+            if (existing) {
+                try {
+                    const decoded = existing.split('').reverse().join('');
+                    const data = JSON.parse(atob(decoded));
+                    if (data.parentEmail === email) {
+                        showAuthError('This email is already registered. Please login.');
+                        return;
+                    }
+                } catch (e) {}
+            }
+
+            state.childName = name;
+            state.childAge = age;
+            state.childGrade = grade;
+            state.parentEmail = email;
+            state.trialStartDate = new Date().toISOString();
+            saveUserData();
+            showAuthSuccess('🎉 Account created! Welcome to WizKids Academy!');
+            setTimeout(() => loginUser(), 800);
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = parentEmailInput.value.trim();
+            const password = childPasswordInput.value.trim();
+
+            if (!email || !password) {
+                showAuthError('Please enter email and password.');
+                return;
+            }
+
+            const saved = localStorage.getItem('wizkids_user_data');
+            if (!saved) {
+                showAuthError('No account found. Please sign up for a free trial.');
+                return;
+            }
+
+            try {
+                const decoded = saved.split('').reverse().join('');
+                const data = JSON.parse(atob(decoded));
+                if (data.parentEmail === email && data.brand === 'WizKids Academy') {
+                    state.childName = data.childName || '';
+                    state.childAge = data.childAge || '';
+                    state.childGrade = data.childGrade || '';
+                    state.parentEmail = data.parentEmail || '';
+                    state.trialStartDate = data.trialStartDate || null;
+                    state.score = data.score || 0;
+                    state.streak = data.streak || 0;
+                    state.wordsLearned = data.wordsLearned || 0;
+                    state.wordsThisLevel = data.wordsThisLevel || 0;
+                    state.currentLevel = data.currentLevel || 1;
+                    state.stars = data.stars || 0;
+                    state.masteredWords = data.masteredWords || [];
+                    state.masteredSentences = data.masteredSentences || [];
+                    state.identifiedItems = data.identifiedItems || [];
+                    state.sentencesBuilt = data.sentencesBuilt || 0;
+                    state.identifyCount = data.identifyCount || 0;
+                    state.totalWords = data.totalWords || 0;
+                    state.allComplete = data.allComplete || false;
+                    showAuthSuccess('🔓 Welcome back, ' + state.childName + '!');
+                    setTimeout(() => loginUser(), 600);
+                } else {
+                    showAuthError('Invalid credentials.');
+                }
+            } catch (e) {
+                showAuthError('Error loading account. Please try again.');
+            }
+        }
+
+        function loginUser() {
+            authContainer.style.display = 'none';
+            gameWrapper.classList.add('active');
+            state.userLoggedIn = true;
+            initializeGame();
+        }
+
+        function logoutUser() {
+            if (confirm('Are you sure you want to logout? Your progress will be saved.')) {
+                saveUserData();
+                gameWrapper.classList.remove('active');
+                authContainer.style.display = 'flex';
+                state.userLoggedIn = false;
+                authError.style.display = 'none';
+                authSuccess.style.display = 'none';
+                childPasswordInput.value = '';
+            }
+        }
+
+        // ============================================================
+        //  GAME INITIALIZATION
+        // ============================================================
+
+        function initializeGame() {
+            userNameDisplay.textContent = state.childName || 'Student';
+            userGradeDisplay.textContent = state.childGrade || 'Grade 1';
+            userAvatar.textContent = state.childName ? state.childName.charAt(0).toUpperCase() : '🧒';
+            dashboardName.textContent = state.childName || 'Student';
+            updateTrialDisplay();
+            updateStats();
+
+            // Set initial mode
+            if (state.currentLevel > TOTAL_WORD_LEVELS) {
+                state.currentMode = 'sentence';
+                setMode('sentence');
+            } else {
+                state.currentMode = 'see';
+                setMode('see');
+            }
+
+            feedback.textContent = '🌟 Welcome back, ' + state.childName + '! Let\'s learn!';
+            feedback.className = 'feedback celebration';
+
+            if (getTrialDaysLeft() <= 0) {
+                feedback.textContent = '⏰ Your free trial has ended. Please upgrade to continue!';
+                feedback.className = 'feedback error';
+            }
+        }
+
+        function updateTrialDisplay() {
+            const days = getTrialDaysLeft();
+            daysLeftDisplay.textContent = days;
+            daysLeftDisplay.style.color = days <= 5 ? '#f87171' : '#34d399';
+        }
+
+        // ============================================================
+        //  SPEECH
+        // ============================================================
+
+        function speakWord(text, rate = 0.8, pitch = 1.0) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                utterance.rate = rate;
+                utterance.pitch = pitch;
+                utterance.volume = 1;
+                const voices = window.speechSynthesis.getVoices();
+                const kidVoice = voices.find(v => v.lang.includes('en') &&
+                    (v.name.includes('Google') || v.name.includes('Samantha') || v.name.includes('Karen')));
+                if (kidVoice) utterance.voice = kidVoice;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // ============================================================
+        //  MODE HELPERS
+        // ============================================================
+
+        function isSentenceLevel(level) {
+            return level > TOTAL_WORD_LEVELS;
+        }
+
+        function getLevelData(level) {
+            if (level <= TOTAL_WORD_LEVELS) {
+                return WORD_BANK[level];
+            } else {
+                const sentenceLevel = level - TOTAL_WORD_LEVELS;
+                return SENTENCE_BANK[sentenceLevel];
+            }
+        }
+
+        function getLevelWords(level) {
+            const data = getLevelData(level);
+            if (!data) return [];
+            if (level <= TOTAL_WORD_LEVELS) {
+                return data.words;
+            } else {
+                return data.sentences;
+            }
+        }
+
+        function getLevelName(level) {
+            const data = getLevelData(level);
+            return data ? data.name : 'Complete!';
+        }
+
+        // ============================================================
+        //  LOAD FUNCTIONS
+        // ============================================================
+
+        function loadWord() {
+            if (state.currentMode === 'identify') {
+                loadIdentifyItem();
+                return;
+            }
+
+            if (state.currentMode === 'sentence') {
+                loadSentence();
+                return;
+            }
+
+            const levelData = getLevelData(state.currentLevel);
+            if (!levelData) {
+                showCertificate();
+                return;
+            }
+
+            const items = getLevelWords(state.currentLevel);
+            if (!items || items.length === 0) {
+                if (state.currentLevel < TOTAL_LEVELS) {
+                    state.currentLevel++;
+                    state.wordsThisLevel = 0;
+                    levelBadge.textContent = state.currentLevel;
+                    levelNameDisplay.textContent = getLevelName(state.currentLevel);
+                    loadWord();
+                    return;
+                } else {
+                    showCertificate();
+                    return;
+                }
+            }
+
+            const isSentence = isSentenceLevel(state.currentLevel);
+            if (isSentence) {
+                loadSentence();
+                return;
+            }
+
+            let availableItems = items.filter(w => !state.masteredWords.includes(w.word));
+            if (availableItems.length === 0) {
+                if (state.currentLevel < TOTAL_LEVELS) {
+                    state.currentLevel++;
+                    state.wordsThisLevel = 0;
+                    levelBadge.textContent = state.currentLevel;
+                    levelNameDisplay.textContent = getLevelName(state.currentLevel);
+                    const msg = ['🎉 LEVEL UP! Amazing!', '🚀 New level unlocked!', '🌟 You\'re on fire!'][Math.floor(Math
+                        .random() * 3)];
+                    feedback.textContent = msg;
+                    feedback.className = 'feedback celebration';
+                    speakWord(`Level ${state.currentLevel}!`, 0.8, 1.2);
+                    setTimeout(() => loadWord(), 1200);
+                    return;
+                } else {
+                    showCertificate();
+                    return;
+                }
+            }
+
+            const randomIndex = Math.floor(Math.random() * availableItems.length);
+            const item = availableItems[randomIndex];
+            state.currentWord = item;
+            state.currentSentence = null;
+            state.isAnswered = false;
+            state.revealed = false;
+            state.isHidden = false;
+            state.isSentenceMode = false;
+            state.isIdentifyMode = false;
+
+            // Reset sentence UI
+            scrambledArea.classList.remove('active');
+            sentenceBuild.classList.remove('active');
+            correctionArea.classList.remove('active');
+            guidedInstructions.style.display = 'none';
+            choicesArea.style.display = 'none';
+
+            wordEmoji.textContent = item.emoji;
+            wordEmoji.className = 'word-emoji';
+            wordText.textContent = item.word;
+            wordText.className = 'word-text';
+            wordHint.textContent = '👆 Type the word below';
+            wordInput.style.display = 'block';
+            checkBtn.textContent = '✨ Check';
+            checkBtn.style.display = 'inline-block';
+            wordDisplay.classList.remove('sentence-mode', 'identify-mode');
+
+            wordInput.value = '';
+            wordInput.className = 'word-input';
+            wordInput.disabled = false;
+            wordInput.focus();
+
+            if (state.currentMode === 'hide') {
+                wordText.classList.add('hidden');
+                wordInput.placeholder = '✏️ Type what you remember...';
+                wordHint.textContent = '🙈 Recall the word from memory!';
+                state.isHidden = true;
+                feedback.textContent = '🙈 Hide mode: Recall the word!';
+                feedback.className = 'feedback info';
+            } else {
+                wordText.classList.remove('hidden');
+                wordInput.placeholder = 'Type the word...';
+                wordHint.textContent = '👆 Type the word below';
+                state.isHidden = false;
+                feedback.textContent = '👀 Type the word you see!';
+                feedback.className = 'feedback info';
+                setTimeout(() => speakWord(item.word), 400);
+            }
+
+            updateStats();
+            saveUserData();
+        }
+
+        // ============================================================
+        //  LOAD SENTENCE
+        // ============================================================
+
+        function loadSentence() {
+            const level = state.currentLevel;
+            const sentenceLevel = level - TOTAL_WORD_LEVELS;
+            const data = SENTENCE_BANK[sentenceLevel];
+            if (!data) {
+                showCertificate();
+                return;
+            }
+
+            const items = data.sentences;
+            let availableItems = items.filter(s => !state.masteredSentences.includes(s.words.join(' ')));
+            if (availableItems.length === 0) {
+                if (state.currentLevel < TOTAL_LEVELS) {
+                    state.currentLevel++;
+                    state.wordsThisLevel = 0;
+                    levelBadge.textContent = state.currentLevel;
+                    levelNameDisplay.textContent = getLevelName(state.currentLevel);
+                    const msg = ['🎉 LEVEL UP! Amazing!', '🚀 New level unlocked!', '🌟 You\'re on fire!'][Math.floor(Math
+                        .random() * 3)];
+                    feedback.textContent = msg;
+                    feedback.className = 'feedback celebration';
+                    speakWord(`Level ${state.currentLevel}!`, 0.8, 1.2);
+                    setTimeout(() => loadWord(), 1200);
+                    return;
+                } else {
+                    showCertificate();
+                    return;
+                }
+            }
+
+            const randomIndex = Math.floor(Math.random() * availableItems.length);
+            const sentence = availableItems[randomIndex];
+            state.currentSentence = sentence;
+            state.currentWord = null;
+            state.isAnswered = false;
+            state.revealed = false;
+            state.isSentenceMode = true;
+            state.isIdentifyMode = false;
+            state.sentenceSlots = sentence.words.map(() => '');
+            state.selectedScrambles = [];
+
+            // Setup UI for sentence mode
+            wordInput.style.display = 'none';
+            checkBtn.textContent = '✅ Check Sentence';
+            checkBtn.style.display = 'inline-block';
+            wordDisplay.classList.add('sentence-mode');
+            wordDisplay.classList.remove('identify-mode');
+            scrambledArea.classList.add('active');
+            sentenceBuild.classList.add('active');
+            correctionArea.classList.add('active');
+            guidedInstructions.style.display = 'block';
+            choicesArea.style.display = 'none';
+
+            wordEmoji.textContent = sentence.emoji || '📝';
+            wordEmoji.className = 'word-emoji';
+            wordText.textContent = '';
+            wordText.className = 'word-text sentence';
+            wordHint.textContent = `💡 ${sentence.hint}`;
+
+            // Show scrambled words
+            const scrambled = [...sentence.words];
+            for (let i = scrambled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [scrambled[i], scrambled[j]] = [scrambled[j], scrambled[i]];
+            }
+            renderScrambledWords(scrambled);
+            renderSentenceSlots();
+
+            feedbackText.textContent = '💡 Tap a word below to start building your sentence!';
+            feedbackText.className = 'feedback-text info';
+            correctionDetail.textContent = '';
+
+            // Speak the sentence slowly
+            setTimeout(() => speakWord(sentence.words.join(' '), 0.5, 0.8), 300);
+
+            updateStats();
+            saveUserData();
+        }
+
+        // ============================================================
+        //  SENTENCE BUILDING FUNCTIONS
+        // ============================================================
+
+        function renderScrambledWords(words) {
+            scrambledArea.innerHTML = '';
+            words.forEach((w, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'scramble-word';
+                btn.textContent = w;
+                btn.dataset.index = index;
+                btn.dataset.word = w;
+                btn.addEventListener('click', () => selectScrambleWord(index, w));
+                scrambledArea.appendChild(btn);
+            });
+        }
+
+        function renderSentenceSlots() {
+            sentenceBuild.innerHTML = '';
+            const totalSlots = state.sentenceSlots.length;
+            for (let i = 0; i < totalSlots; i++) {
+                const slot = document.createElement('span');
+                slot.className = 'word-slot';
+                slot.dataset.index = i;
+                if (state.sentenceSlots[i]) {
+                    slot.textContent = state.sentenceSlots[i];
+                    slot.classList.add('filled');
+                } else {
+                    slot.textContent = '___';
+                }
+                slot.addEventListener('click', () => removeFromSlot(i));
+                sentenceBuild.appendChild(slot);
+            }
+        }
+
+        function selectScrambleWord(index, word) {
+            if (state.isAnswered) {
+                feedbackText.textContent = '⏳ This sentence is complete! Click "Next" for a new one.';
+                feedbackText.className = 'feedback-text info';
+                return;
+            }
+
+            const scrambleBtns = scrambledArea.querySelectorAll('.scramble-word');
+            let emptySlot = state.sentenceSlots.indexOf('');
+            if (emptySlot === -1) {
+                feedbackText.textContent = '⚠️ All slots are filled! Tap a word in the sentence to remove it.';
+                feedbackText.className = 'feedback-text error';
+                return;
+            }
+
+            if (scrambleBtns[index].classList.contains('used')) {
+                return;
+            }
+
+            scrambleBtns[index].classList.add('used');
+            state.sentenceSlots[emptySlot] = word;
+            state.selectedScrambles.push(index);
+            renderSentenceSlots();
+
+            feedbackText.textContent = `✅ Added "${word}" to position ${emptySlot + 1}`;
+            feedbackText.className = 'feedback-text success';
+
+            if (state.sentenceSlots.every(s => s !== '')) {
+                setTimeout(() => checkSentence(), 600);
+            }
+        }
+
+        function removeFromSlot(index) {
+            if (state.isAnswered) return;
+            if (!state.sentenceSlots[index]) return;
+
+            const word = state.sentenceSlots[index];
+            state.sentenceSlots[index] = '';
+
+            const scrambleBtns = scrambledArea.querySelectorAll('.scramble-word');
+            let foundIndex = state.selectedScrambles.indexOf(index);
+            if (foundIndex !== -1) {
+                const btnIndex = state.selectedScrambles[foundIndex];
+                if (scrambleBtns[btnIndex]) {
+                    scrambleBtns[btnIndex].classList.remove('used');
+                }
+                state.selectedScrambles.splice(foundIndex, 1);
+            }
+
+            renderSentenceSlots();
+            feedbackText.textContent = `🔄 Removed "${word}" from position ${index + 1}`;
+            feedbackText.className = 'feedback-text info';
+        }
+
+        function checkSentence() {
+            if (state.isAnswered) return;
+            if (!state.currentSentence) return;
+
+            const correctWords = state.currentSentence.words;
+
+            if (state.sentenceSlots.some(s => s === '')) {
+                feedbackText.textContent = '⚠️ Fill all the slots first! Tap more words below.';
+                feedbackText.className = 'feedback-text error';
+                return;
+            }
+
+            let allCorrect = true;
+            let wrongPositions = [];
+
+            const slots = document.querySelectorAll('.word-slot');
+            slots.forEach((slot, i) => {
+                slot.classList.remove('correct-slot', 'wrong-slot');
+                const userWord = state.sentenceSlots[i];
+                const correctWord = correctWords[i];
+                if (userWord === correctWord) {
+                    slot.classList.add('correct-slot');
+                } else {
+                    slot.classList.add('wrong-slot');
+                    allCorrect = false;
+                    wrongPositions.push(i + 1);
+                }
+            });
+
+            if (allCorrect) {
+                state.isAnswered = true;
+                state.score += 15;
+                state.streak += 1;
+                state.sentencesBuilt += 1;
+                state.wordsLearned += 1;
+                state.wordsThisLevel += 1;
+                state.totalWords += 1;
+
+                const sentenceStr = correctWords.join(' ');
+                if (!state.masteredSentences.includes(sentenceStr)) {
+                    state.masteredSentences.push(sentenceStr);
+                    state.stars += 1;
+                }
+
+                const affirmation = SENTENCE_AFFIRMATIONS[Math.floor(Math.random() * SENTENCE_AFFIRMATIONS.length)];
+                feedbackText.textContent = `✅ ${affirmation}`;
+                feedbackText.className = 'feedback-text success';
+                correctionDetail.textContent = '🎉 Perfect sentence! You\'re a word wizard!';
+
+                wordText.textContent = `✅ ${sentenceStr}`;
+                wordText.style.color = '#34d399';
+                wordText.style.opacity = '1';
+
+                speakWord(sentenceStr, 0.6, 0.9);
+
+                if (state.wordsThisLevel >= state.wordsPerLevel) {
+                    if (state.currentLevel < TOTAL_LEVELS) {
+                        state.currentLevel++;
+                        state.wordsThisLevel = 0;
+                        levelBadge.textContent = state.currentLevel;
+                        levelNameDisplay.textContent = getLevelName(state.currentLevel);
+                        feedbackText.textContent =
+                            `🎉 ${['LEVEL UP! Amazing!', '🌟 New level unlocked!', '🚀 You\'re on fire!'][Math.floor(Math.random() * 3)]}`;
+                        feedbackText.className = 'feedback-text celebration';
+                        speakWord(`Level ${state.currentLevel}!`, 0.8, 1.2);
+                        setTimeout(() => loadSentence(), 2000);
+                    } else {
+                        showCertificate();
+                        return;
+                    }
+                }
+
+                updateStats();
+                saveUserData();
+
+            } else {
+                state.streak = 0;
+
+                const wrongWords = wrongPositions.map(pos => {
+                    return `Position ${pos}: "${state.sentenceSlots[pos - 1]}" → "${correctWords[pos - 1]}"`;
+                });
+
+                const encouragement = CORRECTION_MESSAGES[Math.floor(Math.random() * CORRECTION_MESSAGES.length)];
+                feedbackText.textContent = `❌ ${encouragement}`;
+                feedbackText.className = 'feedback-text error';
+
+                correctionDetail.innerHTML = `
+                    <strong>📝 Fix these:</strong><br />
+                    ${wrongWords.map(w => `• ${w}`).join('<br />')}
+                    <br />💡 <strong>Hint:</strong> ${state.currentSentence.guide}
+                `;
+
+                speakWord(`Try again. The correct sentence is ${correctWords.join(' ')}`, 0.5, 0.7);
+
+                setTimeout(() => {
+                    document.querySelectorAll('.word-slot.wrong-slot').forEach(slot => {
+                        slot.style.animation = 'shake 0.4s ease';
+                        setTimeout(() => { slot.style.animation = ''; }, 500);
+                    });
+                }, 200);
+
+                updateStats();
+                saveUserData();
+
+                setTimeout(() => {
+                    if (!state.isAnswered) {
+                        const slots = document.querySelectorAll('.word-slot');
+                        slots.forEach((slot, i) => {
+                            if (slot.classList.contains('wrong-slot')) {
+                                const word = state.sentenceSlots[i];
+                                state.sentenceSlots[i] = '';
+                                const scrambleBtns = scrambledArea.querySelectorAll('.scramble-word');
+                                scrambleBtns.forEach(btn => {
+                                    if (btn.textContent === word && btn.classList.contains('used')) {
+                                        btn.classList.remove('used');
+                                    }
+                                });
+                            }
+                        });
+                        renderSentenceSlots();
+                        feedbackText.textContent = '🔄 Wrong words removed. Try again!';
+                        feedbackText.className = 'feedback-text info';
+                        correctionDetail.textContent = '';
+                    }
+                }, 3000);
+            }
+        }
+
+        // ============================================================
+        //  LOAD IDENTIFY ITEM
+        // ============================================================
+
+        function loadIdentifyItem() {
+            const availableItems = IDENTIFICATION_ITEMS.filter(item => !state.identifiedItems.includes(item.name));
+            if (availableItems.length === 0) {
+                feedback.textContent = '🎉 You\'ve identified all objects! Switching to word mode...';
+                feedback.className = 'feedback celebration';
+                setTimeout(() => {
+                    state.currentMode = 'see';
+                    setMode('see');
+                    loadWord();
+                }, 2000);
+                return;
+            }
+
+            const randomIndex = Math.floor(Math.random() * availableItems.length);
+            const item = availableItems[randomIndex];
+            state.currentIdentifyItem = item;
+            state.currentWord = null;
+            state.currentSentence = null;
+            state.isAnswered = false;
+            state.isIdentifyMode = true;
+            state.isSentenceMode = false;
+
+            // Reset UI
+            scrambledArea.classList.remove('active');
+            sentenceBuild.classList.remove('active');
+            correctionArea.classList.remove('active');
+            guidedInstructions.style.display = 'none';
+
+            wordEmoji.textContent = item.emoji;
+            wordEmoji.className = 'word-emoji large ' + (item.category || 'object');
+            wordText.textContent = '?';
+            wordText.className = 'word-text identify';
+            wordText.style.color = '';
+            wordText.style.opacity = '';
+            wordHint.textContent = `🔍 What is this? (It's a ${item.category})`;
+            wordInput.style.display = 'block';
+            wordInput.placeholder = 'Type the name...';
+            wordInput.value = '';
+            wordInput.className = 'word-input';
+            wordInput.disabled = false;
+            wordInput.focus();
+            checkBtn.textContent = '🔍 Identify';
+            checkBtn.style.display = 'inline-block';
+            wordDisplay.classList.add('identify-mode');
+            wordDisplay.classList.remove('sentence-mode');
+            choicesArea.style.display = 'grid';
+
+            generateChoices(item);
+
+            feedback.textContent = '🔍 Look at the clear image and type or select the name!';
+            feedback.className = 'feedback info';
+            updateStats();
+            saveUserData();
+        }
+
+        function generateChoices(correctItem) {
+            choicesArea.innerHTML = '';
+            const allNames = IDENTIFICATION_ITEMS.map(i => i.name);
+            const wrongOptions = allNames.filter(n => n !== correctItem.name);
+            const shuffledWrong = wrongOptions.sort(() => Math.random() - 0.5).slice(0, 3);
+            const options = [correctItem.name, ...shuffledWrong];
+            for (let i = options.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [options[i], options[j]] = [options[j], options[i]];
+            }
+            options.forEach(option => {
+                const btn = document.createElement('button');
+                btn.className = 'choice-btn';
+                btn.textContent = option;
+                btn.addEventListener('click', () => handleChoiceClick(btn, option, correctItem.name));
+                choicesArea.appendChild(btn);
+            });
+        }
+
+        function handleChoiceClick(btn, selected, correct) {
+            if (state.isAnswered) return;
+            const allBtns = choicesArea.querySelectorAll('.choice-btn');
+            allBtns.forEach(b => b.disabled = true);
+
+            if (selected === correct) {
+                btn.classList.add('correct');
+                handleIdentifyCorrect();
+            } else {
+                btn.classList.add('wrong');
+                allBtns.forEach(b => {
+                    if (b.textContent === correct) b.classList.add('correct');
+                });
+                handleIdentifyWrong();
+            }
+        }
+
+        function handleIdentifyCorrect() {
+            state.isAnswered = true;
+            state.score += 10;
+            state.streak += 1;
+            state.wordsLearned += 1;
+            state.identifyCount += 1;
+            state.totalWords += 1;
+
+            if (!state.identifiedItems.includes(state.currentIdentifyItem.name)) {
+                state.identifiedItems.push(state.currentIdentifyItem.name);
+                state.stars += 1;
+            }
+
+            wordText.textContent = state.currentIdentifyItem.name;
+            wordText.className = 'word-text identify revealed';
+            wordDisplay.className = 'word-display correct';
+
+            const affirmation = IDENTIFY_AFFIRMATIONS[Math.floor(Math.random() * IDENTIFY_AFFIRMATIONS.length)];
+            feedback.textContent = `✅ ${affirmation}`;
+            feedback.className = 'feedback success';
+
+            speakWord(state.currentIdentifyItem.name, 0.8, 1.0);
+
+            updateStats();
+            saveUserData();
+
+            setTimeout(() => {
+                if (state.identifyCount % 5 === 0) {
+                    feedback.textContent = '🌟 Great job! Keep identifying!';
+                    feedback.className = 'feedback celebration';
+                }
+                loadIdentifyItem();
+            }, 1500);
+        }
+
+        function handleIdentifyWrong() {
+            state.streak = 0;
+            const encouragement = ENCOURAGEMENTS[Math.floor(Math.random() * ENCOURAGEMENTS.length)];
+            feedback.textContent = `❌ ${encouragement}`;
+            feedback.className = 'feedback error';
+            wordDisplay.className = 'word-display wrong';
+
+            setTimeout(() => {
+                wordDisplay.className = 'word-display identify-mode';
+                const allBtns = choicesArea.querySelectorAll('.choice-btn');
+                allBtns.forEach(b => b.disabled = false);
+                allBtns.forEach(b => b.classList.remove('wrong', 'correct'));
+                feedback.textContent = '🔍 Try again! Look at the image carefully.';
+                feedback.className = 'feedback info';
+                state.isAnswered = false;
+            }, 1200);
+
+            updateStats();
+            saveUserData();
+        }
+
+        // ============================================================
+        //  WORD ANSWER CHECK
+        // ============================================================
+
+        function checkWordAnswer() {
+            if (state.isAnswered) {
+                feedback.textContent = '⏳ Click "Next" for a new word!';
+                feedback.className = 'feedback info';
+                return;
+            }
+
+            if (!state.currentWord) {
+                loadWord();
+                return;
+            }
+
+            const userInput = wordInput.value.trim().toUpperCase();
+            const correctWord = state.currentWord.word;
+
+            if (!userInput) {
+                feedback.textContent = '✏️ Type something first!';
+                feedback.className = 'feedback error';
+                wordInput.focus();
+                return;
+            }
+
+            if (userInput === correctWord) {
+                state.isAnswered = true;
+                state.score += 10;
+                state.streak += 1;
+                state.wordsLearned += 1;
+                state.wordsThisLevel += 1;
+                state.totalWords += 1;
+
+                if (!state.masteredWords.includes(correctWord)) {
+                    state.masteredWords.push(correctWord);
+                    state.stars += 1;
+                }
+
+                const affirmation = AFFIRMATIONS[Math.floor(Math.random() * AFFIRMATIONS.length)];
+                feedback.textContent = `✅ ${affirmation}`;
+                feedback.className = 'feedback success';
+                wordDisplay.className = 'word-display correct';
+                wordInput.className = 'word-input correct';
+                wordInput.disabled = true;
+
+                if (state.currentMode === 'hide') {
+                    wordText.className = 'word-text revealed';
+                    wordText.classList.remove('hidden');
+                }
+
+                speakWord(correctWord, 0.8, 1.0);
+
+                if (state.wordsThisLevel >= state.wordsPerLevel) {
+                    if (state.currentLevel < TOTAL_LEVELS) {
+                        state.currentLevel++;
+                        state.wordsThisLevel = 0;
+                        levelBadge.textContent = state.currentLevel;
+                        levelNameDisplay.textContent = getLevelName(state.currentLevel);
+                        feedback.textContent =
+                            `🎉 ${['LEVEL UP! Amazing!', '🌟 New level unlocked!', '🚀 You\'re on fire!'][Math.floor(Math.random() * 3)]}`;
+                        feedback.className = 'feedback celebration';
+                        speakWord(`Level ${state.currentLevel}!`, 0.8, 1.2);
+                        setTimeout(() => loadWord(), 1500);
+                    } else {
+                        showCertificate();
+                        return;
+                    }
+                }
+
+                updateStats();
+                saveUserData();
+
+            } else {
+                state.streak = 0;
+                const encouragement = ENCOURAGEMENTS[Math.floor(Math.random() * ENCOURAGEMENTS.length)];
+                feedback.textContent = `❌ ${encouragement}`;
+                feedback.className = 'feedback error';
+                wordDisplay.className = 'word-display wrong';
+                wordInput.className = 'word-input wrong';
+
+                wordHint.textContent = `💡 Hint: ${state.currentWord.hint}`;
+                setTimeout(() => speakWord(state.currentWord.word, 0.7, 1.1), 300);
+
+                updateStats();
+                saveUserData();
+
+                setTimeout(() => {
+                    wordDisplay.className = 'word-display';
+                    wordInput.className = 'word-input';
+                    wordInput.value = '';
+                    wordInput.focus();
+                }, 600);
+            }
+        }
+
+        // ============================================================
+        //  UTILITY FUNCTIONS
+        // ============================================================
+
+        function revealAnswer() {
+            if (state.isIdentifyMode && state.currentIdentifyItem) {
+                const allBtns = choicesArea.querySelectorAll('.choice-btn');
+                allBtns.forEach(b => b.disabled = true);
+                allBtns.forEach(b => {
+                    if (b.textContent === state.currentIdentifyItem.name) b.classList.add('correct');
+                });
+                wordText.textContent = state.currentIdentifyItem.name;
+                wordText.className = 'word-text identify revealed';
+                feedback.textContent = `🔍 The answer is: ${state.currentIdentifyItem.name}`;
+                feedback.className = 'feedback info';
+                speakWord(state.currentIdentifyItem.name, 0.7, 0.9);
+                state.isAnswered = true;
+                setTimeout(() => loadIdentifyItem(), 2000);
+                return;
+            }
+
+            if (state.isSentenceMode && state.currentSentence) {
+                const sentence = state.currentSentence.words.join(' ');
+                wordText.textContent = sentence;
+                wordText.className = 'word-text sentence revealed';
+                feedback.textContent = `📝 The sentence is: "${sentence}"`;
+                feedback.className = 'feedback info';
+                speakWord(sentence, 0.6, 0.9);
+                state.isAnswered = true;
+                setTimeout(() => loadSentence(), 2500);
+                return;
+            }
+
+            if (state.currentWord) {
+                wordText.className = 'word-text revealed';
+                wordText.classList.remove('hidden');
+                feedback.textContent = `🔍 The word is: ${state.currentWord.word}`;
+                feedback.className = 'feedback info';
+                speakWord(state.currentWord.word, 0.7, 0.9);
+                state.revealed = true;
+            }
+        }
+
+        function showHint() {
+            if (state.isIdentifyMode && state.currentIdentifyItem) {
+                feedback.textContent = `💡 It's a ${state.currentIdentifyItem.name.toLowerCase()}`;
+                feedback.className = 'feedback info';
+                speakWord(state.currentIdentifyItem.name, 0.7, 0.9);
+                return;
+            }
+
+            if (state.isSentenceMode && state.currentSentence) {
+                feedbackText.textContent = `💡 Hint: ${state.currentSentence.guide}`;
+                feedbackText.className = 'feedback-text info';
+                correctionDetail.textContent = `📝 The sentence starts with: "${state.currentSentence.words[0]}"`;
+                speakWord(state.currentSentence.guide, 0.6, 0.8);
+                return;
+            }
+
+            if (state.currentWord) {
+                wordHint.textContent = `💡 Hint: ${state.currentWord.hint}`;
+                feedback.textContent = '💡 Read the hint and try again!';
+                feedback.className = 'feedback info';
+                speakWord(state.currentWord.hint, 0.7, 0.9);
+            }
+        }
+
+        function clearSentence() {
+            if (state.isAnswered) return;
+            if (!state.isSentenceMode) return;
+
+            state.sentenceSlots = state.sentenceSlots.map(() => '');
+            state.selectedScrambles = [];
+            const scrambleBtns = scrambledArea.querySelectorAll('.scramble-word');
+            scrambleBtns.forEach(btn => {
+                btn.classList.remove('used');
+            });
+            renderSentenceSlots();
+            feedbackText.textContent = '🧹 Cleared! Start building again.';
+            feedbackText.className = 'feedback-text info';
+            correctionDetail.textContent = '';
+        }
+
+        function nextWord() {
+            if (state.isIdentifyMode) {
+                loadIdentifyItem();
+                return;
+            }
+
+            if (state.isSentenceMode) {
+                if (!state.isAnswered && state.sentenceSlots.some(s => s !== '')) {
+                    feedbackText.textContent = '⏳ Click "Check Sentence" first!';
+                    feedbackText.className = 'feedback-text error';
+                    return;
+                }
+                loadSentence();
+                return;
+            }
+
+            if (!state.isAnswered && wordInput.value.trim()) {
+                feedback.textContent = '⏳ Click "Check" first to see if you\'re right!';
+                feedback.className = 'feedback info';
+                return;
+            }
+            loadWord();
+        }
+
+        // ============================================================
+        //  UPDATE STATS
+        // ============================================================
+
+        function updateStats() {
+            scoreDisplay.textContent = state.score;
+            streakDisplay.textContent = state.streak;
+            wordsLearnedDisplay.textContent = state.wordsLearned;
+            starsDisplay.textContent = `⭐${state.stars}`;
+
+            readCount.textContent = state.masteredWords.length;
+            writeCount.textContent = state.masteredWords.length;
+            identifyCount.textContent = state.identifyCount;
+            sentenceCount.textContent = state.sentencesBuilt;
+
+            dashScore.textContent = state.score;
+            dashStreak.textContent = state.streak;
+            dashWords.textContent = state.wordsLearned;
+            dashStars.textContent = state.stars;
+            dashSentences.textContent = state.sentencesBuilt;
+            dashIdentified.textContent = state.identifyCount;
+            dashLevel.textContent = state.currentLevel > TOTAL_LEVELS ? TOTAL_LEVELS : state.currentLevel;
+            dashLevelName.textContent = getLevelName(state.currentLevel);
+
+            const totalWords = Object.values(WORD_BANK).reduce((acc, lv) => acc + lv.words.length, 0) +
+                Object.values(SENTENCE_BANK).reduce((acc, lv) => acc + lv.sentences.length, 0) +
+                IDENTIFICATION_ITEMS.length;
+
+            const masteredTotal = state.masteredWords.length + state.masteredSentences.length + state.identifiedItems
+            .length;
+            const mastery = Math.min((masteredTotal / totalWords) * 100, 100);
+            masteryFill.style.width = mastery + '%';
+            masteryPercent.textContent = Math.floor(mastery) + '%';
+            dashMastery.textContent = Math.floor(mastery) + '%';
+
+            const levelProgress = (state.wordsThisLevel / state.wordsPerLevel) * 100;
+            levelProgressFill.style.width = Math.min(levelProgress, 100) + '%';
+            const remaining = state.wordsPerLevel - state.wordsThisLevel;
+            levelProgressText.textContent = `${state.wordsThisLevel} / ${state.wordsPerLevel} to next level`;
+
+            updateTrialDisplay();
+        }
+
+        // ============================================================
+        //  CERTIFICATE
+        // ============================================================
+
+        function showCertificate() {
+            certName.textContent = state.childName || 'Young Wizard';
+            certWords.textContent = state.wordsLearned;
+            certScore.textContent = state.score;
+            certLevel.textContent = state.currentLevel > TOTAL_LEVELS ? TOTAL_LEVELS : state.currentLevel;
+            certSentences.textContent = state.sentencesBuilt;
+            certIdentified.textContent = state.identifyCount;
+            certDate.textContent = new Date().toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+
+            certificateOverlay.classList.add('show');
+            feedback.textContent = '🏆 YOU DID IT! You\'re a Word Wizard!';
+            feedback.className = 'feedback celebration';
+            speakWord('Congratulations! You are a Word Wizard!', 0.8, 1.3);
+            state.allComplete = true;
+            saveUserData();
+        }
+
+        function printCertificate() {
+            const printContent = document.getElementById('certificate').outerHTML;
+            const win = window.open('', '_blank');
+            win.document.write(`
+                <html>
+                <head>
+                    <title>Certificate - WizKids Academy</title>
+                    <style>
+                        body { display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; background: #fef9e7; font-family: 'Segoe UI', Arial, sans-serif; }
+                        .certificate { background: linear-gradient(145deg, #fef9e7, #fdebd0, #fef9e7); border: 10px double #b45309; border-radius: 30px; padding: 30px 35px; max-width: 650px; width: 100%; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.1); }
+                        .top-ornament { font-size: 18px; letter-spacing: 12px; color: rgba(180,83,9,0.2); margin-bottom: 3px; }
+                        .badge { font-size: 55px; display: block; margin-bottom: 2px; }
+                        h2 { color: #78350f; font-size: 1.5rem; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; }
+                        .sub-title { color: #92400e; font-size: 0.85rem; margin: 3px 0; font-style: italic; }
+                        .divider { width: 60%; height: 2px; background: linear-gradient(90deg, transparent, #b45309, transparent); margin: 6px auto; }
+                        .name { font-size: 2rem; font-weight: 900; color: #b45309; border-bottom: 4px dashed #b45309; display: inline-block; padding: 0 25px 4px 25px; margin: 3px 0 6px 0; letter-spacing: 3px; }
+                        .achievement { color: #78350f; font-size: 0.95rem; font-weight: 600; margin: 3px 0; }
+                        .achievement span { color: #b45309; font-weight: 800; }
+                        .stats-cert { display: flex; justify-content: center; gap: 12px; margin: 8px 0 4px 0; color: #78350f; flex-wrap: wrap; }
+                        .stats-cert .stat-box { background: rgba(180,83,9,0.06); padding: 4px 12px; border-radius: 20px; border: 1px solid rgba(180,83,9,0.1); }
+                        .stats-cert div { font-weight: 600; font-size: 0.7rem; }
+                        .stats-cert span { font-size: 1.4rem; display: block; color: #b45309; font-weight: 800; }
+                        .quote { color: #92400e; font-size: 0.75rem; font-style: italic; margin: 4px 0; padding: 6px 14px; background: rgba(180,83,9,0.04); border-radius: 40px; border-left: 4px solid #b45309; border-right: 4px solid #b45309; }
+                        .gold-seal { font-size: 40px; display: block; margin: 4px 0; }
+                        .footer { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(180,83,9,0.15); flex-wrap: wrap; gap: 6px; }
+                        .footer .date { color: #78350f; font-size: 0.65rem; }
+                        .footer .signature { color: #78350f; font-size: 0.65rem; font-style: italic; }
+                        .footer .signature .sig-line { display: block; width: 70px; height: 2px; background: #b45309; margin: 2px auto; }
+                        .brand-watermark { margin-top: 4px; font-size: 0.4rem; color: rgba(180,83,9,0.08); letter-spacing: 2px; text-transform: uppercase; }
+                        @media print { body { background: white; } .certificate { box-shadow: none; } }
+                        @media (max-width: 600px) {
+                            .certificate { padding: 18px 12px; }
+                            .name { font-size: 1.4rem; padding: 0 12px 3px 12px; }
+                            h2 { font-size: 1.2rem; }
+                            .stats-cert { gap: 8px; }
+                            .stats-cert span { font-size: 1.2rem; }
+                            .badge { font-size: 50px; }
+                            .gold-seal { font-size: 40px; }
+                        }
+                    </style>
+                </head>
+                <body>
+                    ${printContent}
+                </body>
+                </html>
+            `);
+            win.document.close();
+            setTimeout(() => { win.print(); }, 600);
+        }
+
+        // ============================================================
+        //  SET MODE
+        // ============================================================
+
+        function setMode(mode) {
+            state.currentMode = mode;
+            modeSee.classList.toggle('active', mode === 'see');
+            modeHide.classList.toggle('active', mode === 'hide');
+            modeIdentify.classList.toggle('active', mode === 'identify');
+            modeSentence.classList.toggle('active', mode === 'sentence');
+
+            // Reset UI
+            choicesArea.style.display = 'none';
+            scrambledArea.classList.remove('active');
+            sentenceBuild.classList.remove('active');
+            correctionArea.classList.remove('active');
+            guidedInstructions.style.display = 'none';
+            wordInput.style.display = 'block';
+            wordInput.value = '';
+            wordInput.className = 'word-input';
+            wordInput.disabled = false;
+            wordInput.focus();
+
+            if (mode === 'identify') {
+                loadIdentifyItem();
+                return;
+            }
+
+            if (mode === 'sentence') {
+                if (state.currentLevel <= TOTAL_WORD_LEVELS) {
+                    state.currentLevel = TOTAL_WORD_LEVELS + 1;
+                    state.wordsThisLevel = 0;
+                    levelBadge.textContent = state.currentLevel;
+                    levelNameDisplay.textContent = getLevelName(state.currentLevel);
+                }
+                loadSentence();
+                return;
+            }
+
+            if (state.currentLevel > TOTAL_WORD_LEVELS) {
+                state.currentLevel = 1;
+                state.wordsThisLevel = 0;
+                levelBadge.textContent = state.currentLevel;
+                levelNameDisplay.textContent = getLevelName(state.currentLevel);
+            }
+
+            wordEmoji.className = 'word-emoji';
+            wordDisplay.classList.remove('sentence-mode', 'identify-mode');
+            checkBtn.textContent = '✨ Check';
+            checkBtn.style.display = 'inline-block';
+            loadWord();
+        }
+
+        // ============================================================
+        //  RESET
+        // ============================================================
+
+        function resetGame() {
+            if (confirm('🔄 Reset everything? All progress will be lost!')) {
+                localStorage.removeItem('wizkids_user_data');
+                state.currentLevel = 1;
+                state.score = 0;
+                state.streak = 0;
+                state.wordsLearned = 0;
+                state.wordsThisLevel = 0;
+                state.totalWords = 0;
+                state.stars = 0;
+                state.masteredWords = [];
+                state.masteredSentences = [];
+                state.identifiedItems = [];
+                state.sentencesBuilt = 0;
+                state.identifyCount = 0;
+                state.isAnswered = false;
+                state.revealed = false;
+                state.allComplete = false;
+                levelBadge.textContent = '1';
+                levelNameDisplay.textContent = 'Beginner';
+                certificateOverlay.classList.remove('show');
+                state.currentMode = 'see';
+                setMode('see');
+                updateStats();
+                saveUserData();
+                loadWord();
+                feedback.textContent = '🔄 Game reset! Let\'s start fresh!';
+                feedback.className = 'feedback info';
+                speakWord('Let\'s learn together!', 0.8, 1.2);
+            }
+        }
+
+        // ============================================================
+        //  DASHBOARD TOGGLE
+        // ============================================================
+
+        let dashboardOpen = false;
+
+        function toggleDashboard() {
+            dashboardOpen = !dashboardOpen;
+            dashboardPanel.classList.toggle('active', dashboardOpen);
+            dashboardToggle.textContent = dashboardOpen ? '📊 Close' : '📊';
+        }
+
+        // ============================================================
+        //  EVENT LISTENERS
+        // ============================================================
+
+        authForm.addEventListener('submit', handleSignup);
+        loginBtn.addEventListener('click', handleLogin);
+        document.getElementById('logoutBtn').addEventListener('click', logoutUser);
+        dashboardToggle.addEventListener('click', toggleDashboard);
+
+        document.getElementById('upgradeBtn').addEventListener('click', () => {
+            alert('⭐ Premium Features Coming Soon!\n\n• More words & sentences\n• Advanced analytics\n• Parent reports\n• Multi-child accounts\n\nYour feedback helps us improve!');
+        });
+
+        checkBtn.addEventListener('click', () => {
+            if (state.isIdentifyMode) {
+                if (!state.isAnswered && wordInput.value.trim()) {
+                    const userInput = wordInput.value.trim().toLowerCase();
+                    const correct = state.currentIdentifyItem.name.toLowerCase();
+                    if (userInput === correct) {
+                        handleIdentifyCorrect();
+                    } else {
+                        state.streak = 0;
+                        feedback.textContent = `❌ Not quite! It's "${state.currentIdentifyItem.name}"`;
+                        feedback.className = 'feedback error';
+                        wordDisplay.className = 'word-display wrong';
+                        setTimeout(() => {
+                            wordDisplay.className = 'word-display identify-mode';
+                            feedback.textContent = '🔍 Try again! Look at the image carefully.';
+                            feedback.className = 'feedback info';
+                            wordInput.value = '';
+                            wordInput.focus();
+                        }, 1500);
+                        updateStats();
+                        saveUserData();
+                    }
+                }
+                return;
+            }
+
+            if (state.isSentenceMode) {
+                checkSentence();
+                return;
+            }
+
+            checkWordAnswer();
+        });
+
+        nextBtn.addEventListener('click', nextWord);
+        hintBtn.addEventListener('click', showHint);
+        revealBtn.addEventListener('click', revealAnswer);
+        clearBtn.addEventListener('click', clearSentence);
+        resetBtn.addEventListener('click', resetGame);
+
+        certCloseBtn.addEventListener('click', () => {
+            certificateOverlay.classList.remove('show');
+        });
+        printCertBtn.addEventListener('click', printCertificate);
+        certificateOverlay.addEventListener('click', (e) => {
+            if (e.target === certificateOverlay) {
+                certificateOverlay.classList.remove('show');
+            }
+        });
+
+        speakerBtn.addEventListener('click', () => {
+            if (state.isIdentifyMode && state.currentIdentifyItem) {
+                speakWord(state.currentIdentifyItem.name, 0.8, 1.0);
+                feedback.textContent = '🔊 Listening... Say it with me!';
+                feedback.className = 'feedback info';
+                return;
+            }
+            if (state.isSentenceMode && state.currentSentence) {
+                speakWord(state.currentSentence.words.join(' '), 0.6, 0.8);
+                feedbackText.textContent = '🔊 Listening... Follow along!';
+                feedbackText.className = 'feedback-text info';
+                return;
+            }
+            if (state.currentWord) {
+                speakWord(state.currentWord.word, 0.8, 1.0);
+                feedback.textContent = '🔊 Listening... Say it with me!';
+                feedback.className = 'feedback info';
+            }
+        });
+
+        wordInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                checkBtn.click();
+            }
+        });
+
+        modeSee.addEventListener('click', () => setMode('see'));
+        modeHide.addEventListener('click', () => setMode('hide'));
+        modeIdentify.addEventListener('click', () => setMode('identify'));
+        modeSentence.addEventListener('click', () => setMode('sentence'));
+
+        // ============================================================
+        //  INIT SPEECH
+        // ============================================================
+
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.getVoices();
+            window.speechSynthesis.onvoiceschanged = () => {
+                window.speechSynthesis.getVoices();
+            };
+        }
+
+        // ============================================================
+        //  INIT APP
+        // ============================================================
+
+        if (loadUserData() && state.childName) {
+            childNameInput.value = state.childName || '';
+            childAgeInput.value = state.childAge || '';
+            childGradeInput.value = state.childGrade || '';
+            parentEmailInput.value = state.parentEmail || '';
+            showAuthSuccess(`👋 Welcome back, ${state.childName}! Click "Login" to continue.`);
+        } else {
+            localStorage.removeItem('wizkids_user_data');
+        }
+
+        console.log('🧙 WizKids Academy - Ultimate Edition loaded!');
+        console.log(`📚 ${TOTAL_LEVELS} levels, ${IDENTIFICATION_ITEMS.length} objects to identify!`);
+        console.log(`📝 ${Object.values(SENTENCE_BANK).reduce((acc, lv) => acc + lv.sentences.length, 0)} sentences to master!`);
+        console.log('✅ Complete marking and correction system active!');
+        console.log('© 2026 WizKids Academy. All Rights Reserved.');
+    </script>
+
+</body>
+</html>
